@@ -126,9 +126,9 @@ h2{font-size:clamp(30px,4.6vw,44px);line-height:1.05;margin:0}
 #overL{list-style:none;margin:12px auto 0;padding:0;max-width:330px;text-align:left}#overL li{display:flex;gap:12px;padding:4px 12px;font-size:15px}#overL li.me{background:var(--bone);color:var(--ink);text-shadow:none;font-weight:600}#overL b{width:18px}#overL span{margin-left:auto;font-variant-numeric:tabular-nums}
 #talkP{font-size:19px;margin:12px 0}#talkR{margin:0;font-weight:600}
 #topR button#mSet{background:rgba(25,12,4,.5);padding:0 16px;font-weight:700}#settings>div{width:min(560px,100%)}#settings .set{margin-bottom:8px}#settings .row{margin:14px 0 0}#settings .seg{flex-wrap:wrap}@media(max-height:480px){#settings{padding:8px}#settings h2{display:none}#settings>div{width:min(820px,100%);display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}#settings .set{margin:0}#settings .set>b{width:auto;min-width:78px;white-space:nowrap}#settings .seg button{min-width:0;padding:0 11px;font-size:14px}#settings .row{grid-column:1/-1;margin:6px 0 0}#sTimeR{grid-column:1/-1}}
-#net>div{width:min(560px,100%)}#net p{margin:6px 0 12px}#net .set{margin-bottom:8px}#net .set>b{width:96px}#net input{flex:1;height:48px;padding:0 14px;font:600 18px Saira,"Segoe UI",sans-serif;color:var(--ink);background:var(--bone);border:0;border-radius:0;user-select:text;-webkit-user-select:text;touch-action:manipulation}#nCodeI{text-transform:uppercase}#nCodeI::placeholder{text-transform:none;color:#6b645a;font-weight:400}#nJoin,#nShare,#nRows button{background:var(--bone);color:var(--ink);padding:0 16px;text-shadow:none;white-space:nowrap}#nJoin{min-height:48px}#net input:focus-visible{outline:3px solid #fff;outline-offset:2px}
-#nHead{display:flex;align-items:center;justify-content:center;gap:12px}#nHead span{white-space:nowrap}#nCode{font:900 44px/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;user-select:text;-webkit-user-select:text}#nRows{list-style:none;margin:0;padding:0;text-align:left;max-height:40vh;overflow:auto;touch-action:pan-y}#nRows li{display:flex;align-items:center;gap:12px;padding:8px 12px;background:rgba(25,12,4,.45);margin-bottom:5px;min-height:56px}#nRows i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;flex:none}#nRows div{flex:1}#nRows b{display:block;font:900 21px/1.1 "Saira Condensed","Arial Narrow",sans-serif}#nRows span{font-size:14px}#nErr{min-height:0;font-weight:600}#nErr:empty{display:none}body:not(.net) #nLeave{display:none}button:disabled{opacity:.5;cursor:default}
-.net #rBotsR,.net #rSkillR,.net #rLimR,.net #rHint,.netrace #restart{display:none}#more #mNet{background:var(--bone);color:var(--ink);text-shadow:none}@media(max-width:480px){#nHead{gap:10px;flex-wrap:wrap}#nCode{font-size:38px;letter-spacing:.04em}}@media(max-height:480px){#net{padding:8px}#net h2{display:none}#net>div{width:min(640px,100%)}#net p{margin:2px 0 6px}#net .row{margin:6px 0 0}#nRows{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-height:36vh}#nRows li{margin:0;padding:4px 10px;min-height:48px}#nCode{font-size:32px}#nMsg{font-size:14px}}
+#net>div{width:min(560px,100%)}#net p{margin:6px 0 12px}#net .set{margin-bottom:8px}#net .set>b{width:96px}#net input{flex:1;height:48px;padding:0 14px;font:600 18px Saira,"Segoe UI",sans-serif;color:var(--ink);background:var(--bone);border:0;border-radius:0;user-select:text;-webkit-user-select:text;touch-action:manipulation}#nCodeI{text-transform:uppercase}#nCodeI::placeholder{text-transform:none;color:#6b645a;font-weight:400}#nJoin,#nShare,#nRows button,.rows_ button,#fAdd,#fShare{background:var(--bone);color:var(--ink);padding:0 16px;text-shadow:none;white-space:nowrap}#nJoin{min-height:48px}#net input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#nHead{display:flex;align-items:center;justify-content:center;gap:12px}#nHead span{white-space:nowrap}#nCode{font:900 44px/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;user-select:text;-webkit-user-select:text}#nRows,.rows_{list-style:none;margin:0;padding:0;text-align:left;max-height:40vh;overflow:auto;touch-action:pan-y}#nRows li,.rows_ li{display:flex;align-items:center;gap:12px;padding:8px 12px;background:rgba(25,12,4,.45);margin-bottom:5px;min-height:56px}#nRows i,.rows_ i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;flex:none}#nRows div,.rows_ div{flex:1}#nRows b,.rows_ b{display:block;font:900 21px/1.1 "Saira Condensed","Arial Narrow",sans-serif}#nRows span,.rows_ span{font-size:14px}#nErr{min-height:0;font-weight:600}#nErr:empty,#fMsg:empty{display:none}#net h2{margin-bottom:10px}#topR #mDon{background:rgba(25,12,4,.5);padding:0 16px;font-weight:700;margin-right:8px;white-space:nowrap}#mDon[hidden]{display:none!important}#mDon i{font-style:normal;color:#ff5a4a;margin-right:4px}#donate>div{width:min(520px,100%)}#donate p{margin:12px 0;font-size:18px;line-height:1.45}#donate p.sm{font-size:14px}#dGo{display:inline-flex;align-items:center;text-decoration:none;font-family:"Saira Condensed","Arial Narrow",sans-serif}@media(max-width:760px) and (orientation:portrait){#topR #mDon{position:absolute;right:var(--r);top:calc(var(--t) + 52px);margin:0}}@media(max-height:480px){#donate p{font-size:15px;margin:7px 0;line-height:1.35}#donate p.sm{font-size:13px}}#nTabs{margin:0 0 10px;justify-content:center}#nTabs button{flex:1}#net button.soft{background:rgba(255,255,255,.14);color:inherit;padding:0 12px;margin-left:-4px;font-size:14px}#fCode{flex:1;font:900 32px/1 "Saira Condensed","Arial Narrow",sans-serif;letter-spacing:.06em;user-select:text;-webkit-user-select:text}@media(max-height:480px){#fRows{max-height:none}}@media(max-width:480px){#fCode{font-size:25px;white-space:nowrap}}#fCodeI{text-transform:uppercase}#fCodeI::placeholder{text-transform:none;color:#6b645a;font-weight:400}#net #fMsg{margin:8px 0 10px}#fMsg.bad{font-weight:600}#fAdd{min-height:48px}#nEnd{margin-top:10px}#net [hidden]{display:none!important}.rows_ .soft{white-space:nowrap}body:not(.net) #nLeave{display:none}button:disabled{opacity:.5;cursor:default}
+.net #rBotsR,.net #rSkillR,.net #rLimR,.net #rHint,.netrace #restart{display:none}#more #mNet{background:var(--bone);color:var(--ink);text-shadow:none}@media(max-width:480px){#nHead{gap:10px;flex-wrap:wrap}#nCode{font-size:38px;letter-spacing:.04em}}@media(max-height:480px){#net{padding:8px}#net h2{display:none}#net>div{width:min(640px,100%)}#net p{margin:2px 0 6px}#net .row{margin:6px 0 0}#nRows{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-height:36vh}#nRows li,.rows_ li{margin:0;padding:4px 10px;min-height:48px}#nCode{font-size:32px}#nMsg{font-size:14px}}
 #more{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}#more button{padding:0 13px;background:rgba(25,12,4,.42);font-size:15px;white-space:nowrap}
 #count{position:absolute;left:0;right:0;top:16%;text-align:center;opacity:0}#count.on{animation:cntOut 1.02s linear both}#count div{display:inline-flex;gap:12px;padding:9px 14px;background:rgba(16,12,10,.82);border-radius:40px}#count i{width:26px;height:26px;border-radius:50%;background:#3a1512;box-shadow:inset 0 2px 5px rgba(0,0,0,.6)}
 #count.n3 i:nth-child(1),#count.n2 i:nth-child(-n+2),#count.n1 i{background:#ff3b22;box-shadow:0 0 18px #ff3b22,inset 0 -3px 5px rgba(90,0,0,.4)}#count.n0 i{background:#35e065;box-shadow:0 0 22px #35e065,inset 0 -3px 5px rgba(0,70,20,.4)}
@@ -159,7 +159,7 @@ dl.th,.touch dl.kb{display:none}.touch dl.th{display:grid}
 <body data-mode="load">
 <canvas id="c"></canvas>
 <section id="menu" class="shade">
-  <div id="top"><h1>Dune riders</h1><span id="topR"><button type="button" id="updApp" hidden>Update ready</button><button type="button" id="getApp" hidden>Get the app</button><button type="button" id="mSet">Settings</button></span></div>
+  <div id="top"><h1>Dune riders</h1><span id="topR"><button type="button" id="updApp" hidden>Update ready</button><button type="button" id="getApp" hidden>Get the app</button><button type="button" id="mDon" hidden><i>♥</i> Donate to the game creator</button><button type="button" id="mSet">Settings</button></span></div>
   <div id="low">
     <div id="pick"><button type="button" id="prev">Previous vehicle</button><div><h2 id="vname"></h2><span id="dots"></span></div><button type="button" id="next">Next vehicle</button></div>
     <p id="vblurb"></p>
@@ -211,17 +211,27 @@ dl.th,.touch dl.kb{display:none}.touch dl.th{display:grid}
   <div class="set" id="rLimR"><b>Time limit</b><span class="seg" id="rLim"></span><span id="rStep"><button type="button" id="rMinus" aria-label="5 seconds less">&minus;</button><output id="rT"></output><button type="button" id="rPlus" aria-label="5 seconds more">+</button></span></div>
   <p id="rHint"></p><div class="row"><button type="button" class="go" id="rGo">Start race</button><button type="button" id="rX">Back</button></div></div></section>
 <section id="net" class="dlg" hidden><div><h2>Multiplayer</h2>
-  <div id="nOut"><p>Ride and race with up to 7 friends, each on their own device.</p>
-    <label class="set"><b>Your name</b><input id="nName" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label>
+  <div class="seg" id="nTabs"><button type="button">Friends</button><button type="button">Room code</button></div>
+  <label class="set"><b>Your name</b><input id="nName" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label>
+  <div id="nFr"><ul id="fRows" class="rows_"></ul><p id="fMsg" role="status"></p>
+    <label class="set"><b>Add friend</b><input id="fCodeI" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Their friend code" enterkeyhint="send"><button type="button" id="fAdd">Ask</button></label>
+    <div class="set"><b>Your code</b><span id="fCode"></span><button type="button" id="fShare">Send</button></div>
+    <div class="set"><b>Your world</b><span class="seg" id="fOpen"><button type="button">Open to friends</button><button type="button">Closed</button></span></div></div>
+  <div id="nOut"><p>Ride and race with up to 7 others, each on their own device.</p>
     <label class="set"><b>Room code</b><input id="nCodeI" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="From a friend" enterkeyhint="go"><button type="button" id="nJoin">Join</button></label>
     <div class="row"><button type="button" class="go" id="nMake">Make a room</button></div></div>
   <div id="nIn" hidden><p id="nHead"><span>Room code</span> <b id="nCode"></b><button type="button" id="nShare">Send invite</button></p><p id="nMsg" role="status"></p><ul id="nRows"></ul>
     <div class="row"><button type="button" class="go" id="nRide">Ride together</button><button type="button" class="go alt" id="nRace">Pick a race</button></div></div>
   <p id="nErr" role="alert"></p><div class="row" id="nEnd"><button type="button" id="nLeave">Leave room</button><button type="button" id="nX">Close</button></div></div></section>
+<section id="donate" class="dlg" hidden><div><h2>Thank you for riding</h2>
+  <p>I made Dune Riders so I could ride with my friends, and I love that you’re out here too.</p>
+  <p>The game is free, with no ads. If it has made you smile, a small donation helps me keep adding new maps, vehicles and tricks. And if you can’t, that’s completely fine. Playing it and sharing it with a friend means just as much.</p>
+  <p class="sm">Donating is always your choice and unlocks nothing in the game. If you’re under 18, ask a parent or guardian first.</p>
+  <div class="row"><a class="go" id="dGo" target="_blank" rel="noopener noreferrer">♥ Donate</a><button type="button" id="dX">Back to the game</button></div></div></section>
 <section id="over" class="dlg" hidden><div><i class="medal" id="overM" hidden></i><h2 id="overT"></h2><p id="overS"></p><ol id="overL" hidden></ol><div class="row"><button type="button" class="go" id="again">Ride again</button><button type="button" id="trk2">Track settings</button><button type="button" id="free2">Keep riding</button><button type="button" id="quit2">Garage</button></div></div></section>
 <section id="appDlg" class="dlg" hidden><div><h2>Get the app</h2><ol id="appHow"></ol><p>It gets its own icon, works with no internet and updates by itself.</p><div class="row"><button type="button" class="go" id="appX">Got it</button></div></div></section>
 <div id="fade"></div>
-<script>const APP_VERSION="1.4";
+<script>const APP_VERSION="1.5";
 // Only in the installable version: the "Get the app" button and automatic updates
 (() => {
   const $ = id => document.getElementById(id), nav = navigator, mm = q => matchMedia(q).matches;
@@ -4443,9 +4453,18 @@ vec3 applyFog(vec3 c,vec3 wp){
 const LMSH_GLSL = /* glsl */`
 #define LMTAPS 6
 uniform mat4 uLmM; uniform highp sampler2DShadow uLmD; uniform float uLmOn,uLmPx,uLmB;
+#ifndef LMTAP
+#define LMTAP 4
+#endif
 float lmShadow(vec3 wp){ // long shadows of everything around; the hardware blends each comparison
   if(uLmOn<.5) return 1.; vec3 c=(uLmM*vec4(wp,1.)).xyz*.5+.5; vec2 e=abs(c.xy-.5); float m=max(e.x,e.y); if(m>.495||c.z>1.) return 1.;
-  c.z-=uLmB; vec2 o=vec2(.45,1.1)*uLmPx; float s=texture(uLmD,c+vec3(o.x,o.y,0.))+texture(uLmD,c+vec3(-o.y,o.x,0.))+texture(uLmD,c+vec3(-o.x,-o.y,0.))+texture(uLmD,c+vec3(o.y,-o.x,0.));
+  c.z-=uLmB; vec2 o=vec2(.45,1.1)*uLmPx;
+  #if LMTAP==1
+  return mix(1.,texture(uLmD,c),smoothstep(.495,.44,m));
+  #elif LMTAP==2
+  return mix(1.,(texture(uLmD,c+vec3(o.x,o.y,0.))+texture(uLmD,c+vec3(-o.x,-o.y,0.)))*.5,smoothstep(.495,.44,m));
+  #endif
+  float s=texture(uLmD,c+vec3(o.x,o.y,0.))+texture(uLmD,c+vec3(-o.y,o.x,0.))+texture(uLmD,c+vec3(-o.x,-o.y,0.))+texture(uLmD,c+vec3(o.y,-o.x,0.));
   return mix(1.,s*.25,smoothstep(.495,.44,m)); }`;
 const HASH_GLSL = /* glsl */`
 uniform highp sampler2D uNz;
@@ -4455,10 +4474,10 @@ float fbm(vec2 p){ float a=.5,s=0.; for(int i=0;i<5;i++){ s+=a*vn(p); p=p*2.03+1
 
 function makeSky() {
   const mat = new THREE.ShaderMaterial({
-    uniforms: { ...U, uEnv: { value: 0 } }, side: THREE.BackSide, depthWrite: false,
+    uniforms: { ...U, uDet, uEnv: { value: 0 } }, side: THREE.BackSide, depthWrite: false,
     vertexShader: `varying vec3 vD; void main(){ vD=position; gl_Position=projectionMatrix*vec4(mat3(modelViewMatrix)*position,1.); gl_Position.z=gl_Position.w; }`,
     fragmentShader: SKY_GLSL + HASH_GLSL + /* glsl */`
-    varying vec3 vD; uniform float uEnv; uniform float uCum;
+    varying vec3 vD; uniform float uEnv,uCum,uDet; float fbl(vec2 p){ if(uDet>.5) return fbm(p); return vn(p)*.55+vn(p*2.03+17.1)*.28+vn(p*4.12+51.7)*.14; }
     void main(){
       vec3 d=normalize(vD); vec3 c=skyBase(d); float s=max(dot(d,uSun),0.);
       if(uEnv>.5){ // simplified version used for reflections
@@ -4466,11 +4485,11 @@ function makeSky() {
         c+=uSunCol*pow(s,220.)*3.; gl_FragColor=vec4(c,1.); return; }
       if(d.y>.02){ // thin high cloud, then heaped cloud below it, lit from the sun's side
         vec2 p=d.xz/(d.y+.12); p+=uTime*.0012;
-        float n=fbm(vec2(p.x*.75+p.y*.35,p.y*2.1-p.x*.5)+fbm(p*1.4)*.9);
+        if(uDet>.5){ float n=fbm(vec2(p.x*.75+p.y*.35,p.y*2.1-p.x*.5)+(uDet>1.5?fbm(p*1.4):vn(p*1.4)*.7+.15)*.9);
         float k=smoothstep(.50,.86,n)*smoothstep(.02,.22,d.y)*.26;
-        c=mix(c,uHor*.75+uSunCol*(.075+.16*pow(s,8.)),k);
-        if(uCum>.01){ vec2 q=d.xz/(d.y+.16)*1.15+uTime*.0022+vec2(3.7,1.2); float w=vn(q*.8+5.), n1=fbm(q*1.6+vn(q*3.)*.35)*.78+w*.36, cov=smoothstep(.60,.80,n1)*smoothstep(.025,.12,d.y)*uCum;
-          if(cov>.002){ vec2 sd=normalize(uSun.xz+1e-4)*.16; float n2=fbm(q*1.6+sd+vn(q*3.)*.35)*.78+w*.36, th=clamp((n1-.60)*3.6,0.,1.), li=clamp(.62+(n1-n2)*4.6,0.,1.)*(1.-.40*th);
+        c=mix(c,uHor*.75+uSunCol*(.075+.16*pow(s,8.)),k); }
+        if(uCum>.01){ vec2 q=d.xz/(d.y+.16)*1.15+uTime*.0022+vec2(3.7,1.2); float w=vn(q*.8+5.), n1=fbl(q*1.6+vn(q*3.)*.35)*.78+w*.36, cov=smoothstep(.60,.80,n1)*smoothstep(.025,.12,d.y)*uCum;
+          if(cov>.002){ vec2 sd=normalize(uSun.xz+1e-4)*.16; float n2=fbl(q*1.6+sd+vn(q*3.)*.35)*.78+w*.36, th=clamp((n1-.60)*3.6,0.,1.), li=clamp(.62+(n1-n2)*4.6,0.,1.)*(1.-.40*th);
             vec3 cl=mix(uAmb*.55+uHor*.24,uHor*.42+uSunCol*(.135+.10*uSun.y),li)+uSunCol*pow(s,10.)*.34*(1.-th); c=mix(c,mix(haze(d),cl,smoothstep(.02,.24,d.y)),cov*.93); } }
       }
       c+=uSunCol*(smoothstep(.99985,.99996,dot(d,uSun))*14.+pow(s,900.)*1.2);
@@ -4525,7 +4544,7 @@ function buildMaps() {
 
 function makeTerrain(q, tracks, aniso) {
   // nested grids around the camera, each twice as coarse as the last, blended at the seams
-  const G = q.grid, pos = [], idx = []; let base = 0;
+  const grid = G => { const pos = [], idx = []; let base = 0;
   for (let l = 0; l < 6; l++) {
     const s = 2 ** l, hole = l ? G / 4 - 1 : 0, half = G / 2;
     for (let j = 0; j <= G; j++) for (let i = 0; i <= G; i++) pos.push(i - half, j - half, s);
@@ -4537,11 +4556,11 @@ function makeTerrain(q, tracks, aniso) {
     }
     base += (G + 1) ** 2;
   }
-  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx);
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); return geo; }, G = q.grid, geo = grid(G); let geoL = null;
   const uniforms = THREE.UniformsUtils.merge([THREE.UniformsLib.lights]);
   Object.assign(uniforms, U, { uH: { value: heightTex }, uMap: { value: mapTex }, uMt: { value: mtA }, uMt2: { value: mtB }, uRip: { value: rippleTexture(aniso) }, uTrk: { value: tracks.tex }, uTrkC: { value: tracks.center }, uTrkS: { value: tracks.size }, uGrid: { value: G / 2 }, uTrkPx: { value: 1 / tracks.res }, uDet }); uDet.value = q.high ? 2 : 1;
   const mat = new THREE.ShaderMaterial({
-    uniforms, lights: true, defines: { TEXL: 'uTex' },
+    uniforms, lights: true, defines: { TEXL: 'uTex', DET: q.high ? 2 : 1, LMTAP: q.high ? 4 : 2 },
     vertexShader: /* glsl */`
     #include <common>
     #include <shadowmap_pars_vertex>
@@ -4577,14 +4596,23 @@ function makeTerrain(q, tracks, aniso) {
     void main(){
       vec2 p=vW.xz; vec3 V=uCam-vW; float dist=length(V); V/=dist;
       vec4 m=texture2D(uMap,(p/TEXL+.5)/${N}.);
+      #if DET==2
       if(uDet>.5&&dist<160.) m=mix(bic(p),m,smoothstep(90.,160.,dist));
+      #elif DET==1
+      if(dist<60.) m=mix(bic(p),m,smoothstep(30.,60.,dist));
+      #endif
       vec3 n=normalize(vec3(m.x,sqrt(max(.01,1.-dot(m.xy,m.xy))),m.y));
       float slip=smoothstep(.94,.86,n.y);
       // wind ripples run across the wind; two sizes, bent by slow noise
       mat2 R=mat2(.940,.342,-.342,.940); vec2 rp=R*p;
       float w=vn(p*.045), w2=vn(p*.17+7.);
       vec2 b=vec2(w,w2)*2.2;
-      vec4 r1=texture2D(uRip,(rp+b)/2.35), r2=texture2D(uRip,(rp+b*2.)/vec2(19.,23.)+.37);
+      vec4 r1=texture2D(uRip,(rp+b)/2.35);
+      #if DET>0
+      vec4 r2=texture2D(uRip,(rp+b*2.)/vec2(19.,23.)+.37);
+      #else
+      vec4 r2=vec4(.5);
+      #endif
       vec2 muv=(p/TEXL+.5)/${N}.; vec4 mt=texture2D(uMt,muv),mt2=texture2D(uMt2,muv);
       float hard=max(max(mt.r,mt.g),max(mt.b,max(mt.a*.75,max(mt2.b,mt2.a))));
       float rs=(1.-hard)*(1.-slip*.85)*(.35+.65*smoothstep(.25,.7,w2+.35*w));
@@ -4592,25 +4620,50 @@ function makeTerrain(q, tracks, aniso) {
       vec2 rn=(r1.xy*2.-1.)*rs*.62*fadeR+(r2.xy*2.-1.)*rs*.17*smoothstep(.35,.7,w);
       if(uDet>1.5){ vec4 r3=texture2D(uRip,rp.yx*.9+3.1); rn+=(r3.xy-.5)*.10*exp(-dist*.08); }
       if(max(mt.r,mt.g)>.02){ // broken rock and cinder
+        #if DET==0
+        rn+=(vec2(vn(p*.9+vW.y*.8),vn(p.yx*1.1-vW.y+9.))-.5)*max(mt.r,mt.g)*1.1; }
+        #else
         vec3 q=vec3(p.x,vW.y,p.y)*.35; vec2 a=vec2(vn(q.xz+q.y*1.7),vn(q.zx*1.3-q.y*2.1+9.))-.5, b3=vec2(vn(q.xz*5.+q.y*7.),vn(q.zx*5.3-q.y*8.+3.))-.5;
         rn+=(a*.9+b3*.55*exp(-dist*.006))*max(mt.r,mt.g)*.9; }
+        #endif
       rn=rn*R; // back to world axes
       // tyre tracks
       float trk=0.,ridge=0.; vec2 td=abs(p-uTrkC); float tf=1.-smoothstep(uTrkS*.40,uTrkS*.49,max(td.x,td.y));
-      if(tf>0.){ vec2 tu=p/uTrkS; vec2 a=texture2D(uTrk,tu).xy,bx=texture2D(uTrk,tu+vec2(uTrkPx,0)).xy,bz=texture2D(uTrk,tu+vec2(0,uTrkPx)).xy;
+      if(tf>0.){ vec2 tu=p/uTrkS; vec2 a=texture2D(uTrk,tu).xy;
+        #if DET==0
+        vec2 bx=a,bz=a;
+        #else
+        vec2 bx=texture2D(uTrk,tu+vec2(uTrkPx,0)).xy,bz=texture2D(uTrk,tu+vec2(0,uTrkPx)).xy;
+        #endif
+
         trk=a.x*tf; ridge=a.y*tf; vec2 g=((bx.x-a.x)-(bx.y-a.y)*.8)*vec2(1,0)+((bz.x-a.x)-(bz.y-a.y)*.8)*vec2(0,1);
         rn=rn*(1.-max(trk,ridge*.8))+g*1.5*tf; }
       vec3 nn=normalize(n+vec3(rn.x,0.,rn.y));
       // colour: iron-red sand with paler, coarser grains gathering in hollows
+      
+      #if DET==0
+      float big=vn(p*.011)*.6+w*.4;
+      #else
       float big=vn(p*.011)*.6+vn(p*.037+4.)*.4;
+      #endif
       vec3 alb=mix(uPs1,uPs2,smoothstep(.25,.75,big+(m.w-.95)*-.8));
       alb*=.93+.14*r1.b*rs*fadeR+.02;
+      
+      #if DET==0
+      float g1=r1.a,g2=.5;
+      #else
       float g1=texture2D(uRip,p*1.9).a,g2=texture2D(uRip,p*.63+.4).a;
+      #endif
       float nearF=exp(-dist*.045);
       alb*=1.+(g1-.5)*.30*nearF+(g2-.5)*.10*exp(-dist*.012);
       vec3 emi=vec3(0.);
       if(hard>.01||mt2.r>.01){
+        
+        #if DET==0
+        float rnz=vn(p*.6+vW.y)*.5+vn(p*2.7)*.4+.1;
+        #else
         float rnz=vn(p*.6+vW.y)*.5+vn(p*2.7)*.3+vn(p*9.)*.2*nearF+.1;
+        #endif
         if(mt.r>.01){ float y=vW.y+vn(p*.03)*5.+vn(p*.2)*1.1; float st=vn(vec2(y*.42,3.))*.55+vn(vec2(y*1.5,8.))*.45; float wall=smoothstep(.93,.75,n.y),snw=step(.8,uPr4.b); st=mix(st,vn(p*.09+y*.12)*.6+rnz*.4,snw*.85); wall*=1.-snw*smoothstep(.38,.62,vn(vec2(p.x+p.y,vW.y)*.10)*.6+rnz*.5)*smoothstep(.45,.75,n.y);
           vec3 rk=mix(uPr1,uPr2,st); rk=mix(rk,uPr3,smoothstep(.70,.80,st)*.7); rk=mix(uPr4,rk,wall); alb=mix(alb,rk*(.62+.7*rnz),smoothstep(.15,.6,mt.r)); }
         if(mt.g>.01) alb=mix(alb,mix(vec3(.060,.048,.052),vec3(.17,.105,.09),smoothstep(.35,.75,rnz*.7+big*.4)),mt.g);
@@ -4639,17 +4692,24 @@ function makeTerrain(q, tracks, aniso) {
       vec3 h=normalize(V+uSun); float ndh=max(dot(nn,h),0.);
       float fr=pow(1.-ndv,4.);
       c+=uSunCol*sh*geo*(pow(ndh,18.)*.022+fr*pow(max(dot(-V,uSun),0.),3.)*.20*max(ndl+.25,0.));
-      if(uDet>1.5&&dist<38.){ vec2 q=p*85.; vec2 ip=floor(q); float r=h21(ip); // quartz glints
+      #if DET==2
+      if(dist<38.){ vec2 q=p*85.; vec2 ip=floor(q); float r=h21(ip); // quartz glints
         float gl=(1.-hard)*step(.9965,r)*smoothstep(.5,.1,length(fract(q)-.5))*pow(.5+.5*sin(r*9000.+dot(V,vec3(37.,51.,43.))*6.),14.);
         c+=uSunCol*gl*sh*geo*.7*smoothstep(26.,4.,dist); }
+      #endif
+      #if DET>0
       // sand streaming low over the surface
       vec2 sp=rp*vec2(.055,.42)-vec2(uTime*1.05,0.); float st=smoothstep(.55,.95,vn(sp+vn(rp*.12)*2.)*.65+vn(sp*2.3)*.35)*smoothstep(6.,30.,dist);
       c=mix(c,uPdr*(uSunCol*sh*.42+uAmb*.9)*1.15,st*.20*(.4+.6*w)*(1.-mt2.g)*(1.-mt.g*.8));
+      #endif
       c+=emi;
       gl_FragColor=vec4(applyFog(c,vW),1.);
     }`,
   });
-  const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false; mesh.receiveShadow = true; mesh.renderOrder = 5; mesh.userData.detail = t => { uniforms.uDet.value = t; }; return mesh;
+  const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false; mesh.receiveShadow = true; mesh.renderOrder = 5; 
+  // a lighter shader and a coarser net of ground for the Smooth setting, ready before they are needed
+  let low = null; mesh.userData.full = mat; mesh.userData.low = () => { if (!low) { low = new THREE.ShaderMaterial({ uniforms, lights: true, defines: { ...mat.defines, DET: 0, LMTAP: 1 }, vertexShader: mat.vertexShader, fragmentShader: mat.fragmentShader }); geoL = grid(64); } return low; };
+  mesh.userData.detail = t => { uniforms.uDet.value = t; const l = t === 0; mesh.material = l ? mesh.userData.low() : mat; mesh.geometry = l ? geoL : geo; uniforms.uGrid.value = l ? 32 : G / 2; }; return mesh;
 }
 
 // ---------- Tyre tracks: a scrolling texture that follows the vehicle ----------
@@ -4872,13 +4932,19 @@ function std(color, rough, metal = 0, extra = {}, dust = 1, surf = metal > .5 ? 
         { vec3 q=vLp; float px=length(fwidth(q)); ${SURF[surf] ? `if(uDet>.5&&px<.012){ float sh=0.,nf=1.-smoothstep(.0008,.0030,px); ${SURF[surf]} sh*=1.-smoothstep(.004,.012,px);
           vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx); float dt=dot(sx,r1); vec3 gr=sign(dt)*(dFdx(sh)*r1+dFdy(sh)*r2); normal=normalize(abs(dt)*normal-gr*1.6+1e-12); }` : ''} }`)
       .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
-        float dq=dn(vLp*11.)*.45+dn(vLp*46.)*.30+dn(vLp*170.)*.25; float du=smoothstep(.40,1.,dq*.62+.26*vWn.y+.30*(1.-smoothstep(.15,.95,vLp.y))+vOc*.12)*uDust*${dust.toFixed(2)};
-        ${pt ? 'float scr=smoothstep(.70,.86,dn(vLp*vec3(18.,190.,30.)))*smoothstep(.45,.75,dn(vLp*6.)); roughnessFactor=mix(roughnessFactor,.55,scr*.6); diffuseColor.rgb*=1.-.10*scr;' : ''}
+        float dq=.5; if(uDet>.5) dq=dn(vLp*11.)*.45+dn(vLp*46.)*.30+dn(vLp*170.)*.25; float du=smoothstep(.40,1.,dq*.62+.26*vWn.y+.30*(1.-smoothstep(.15,.95,vLp.y))+vOc*.12)*uDust*${dust.toFixed(2)};
+        ${pt ? 'if(uDet>.5){ float scr=smoothstep(.70,.86,dn(vLp*vec3(18.,190.,30.)))*smoothstep(.45,.75,dn(vLp*6.)); roughnessFactor=mix(roughnessFactor,.55,scr*.6); diffuseColor.rgb*=1.-.10*scr; }' : ''}
         diffuseColor.rgb*=1.-vOc*.30; diffuseColor.rgb=mix(diffuseColor.rgb,uPds,du*.52); roughnessFactor=mix(roughnessFactor,.95,du*.9); metalnessFactor*=1.-du;`)
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
         reflectedLight.directDiffuse*=uVis*(1.-.35*vOc);reflectedLight.directSpecular*=uVis*(1.-.6*vOc); float ao_=1.-.88*vOc; reflectedLight.indirectDiffuse*=ao_; reflectedLight.indirectSpecular*=ao_*ao_;
         ${soft ? 'float rim=pow(1.-saturate(dot(normal,geometryViewDir)),3.2); reflectedLight.indirectDiffuse+=diffuseColor.rgb*reflectedLight.indirectDiffuse*rim*1.5+uPds*.05*rim*ao_;' : ''}`); };
   m.customProgramCacheKey = () => 'dust' + dust + surf; return m;
+}
+// On phones the other riders are a few plain meshes instead of dozens: everything on one moving part becomes one piece, with fewer corners
+let thinM = null; function thin(root, skip, cell = .019) {
+  thinM ??= std(0xffffff, .46, .28, { vertexColors: true }, .8); const by = new Map(); root.traverse(o => { if (!o.isMesh || o.isInstancedMesh || o.isSkinnedMesh || o.children.length || o.material.map || o.material.transparent || !o.material.color || !o.visible) return; for (let q = o; q; q = q.parent) if (q === skip) return; o.updateMatrix(); if (!by.has(o.parent)) by.set(o.parent, []); by.get(o.parent).push(o); });
+  const pack = (l, far) => { const P = [], N0 = [], C = [], O = [], I = [], a = v3(), n = v3(), nm = new THREE.Matrix3(); for (const o of l) { const g = o.geometry, p = g.attributes.position, q = g.attributes.normal, oc = g.attributes.oc, m = o.material, seen = new Map(), id = []; nm.getNormalMatrix(o.matrix); const e = m.emissive ? m.emissiveIntensity || 0 : 0, c = [m.color.r + (m.emissive?.r || 0) * e, m.color.g + (m.emissive?.g || 0) * e, m.color.b + (m.emissive?.b || 0) * e].map(x => Math.min(1, x)); for (let i = 0; i < p.count; i++) { a.fromBufferAttribute(p, i).applyMatrix4(o.matrix); n.fromBufferAttribute(q, i).applyMatrix3(nm).normalize(); const k = Math.round(a.x / far) + ',' + Math.round(a.y / far) + ',' + Math.round(a.z / far) + ',' + Math.round(n.x) + Math.round(n.y) + Math.round(n.z), at = Math.round(a.x / far) + ',' + Math.round(a.y / far) + ',' + Math.round(a.z / far); let v = seen.get(k); if (!v) { v = [P.length / 3, at]; seen.set(k, v); P.push(a.x, a.y, a.z); N0.push(n.x, n.y, n.z); C.push(...c); O.push(oc ? oc.getX(i) : 0); } id.push(v); } const ix = g.index, cnt = ix ? ix.count : p.count; for (let i = 0; i < cnt; i += 3) { const t = [0, 1, 2].map(j => id[ix ? ix.getX(i + j) : i + j]); if (t[0][1] !== t[1][1] && t[1][1] !== t[2][1] && t[0][1] !== t[2][1]) I.push(t[0][0], t[1][0], t[2][0]); } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N0, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setAttribute('oc', new THREE.Float32BufferAttribute(O, 1)); g.setIndex(I); return g; };
+  for (const [par, l] of by) { const e = new THREE.Mesh(pack(l, cell), thinM); e.castShadow = e.receiveShadow = l[0].castShadow; for (const o of l) { par.remove(o); o.geometry.dispose(); } par.add(e); }
 }
 // how closed in each corner of a machine is: fill a coarse grid with its surface, then look out from every point
 function shut(gs, cell = .034, reach = 7) {
@@ -6011,7 +6077,10 @@ const HIGH = !TOUCH;
 const Q = HIGH ? { high: true, grid: 128, msaa: 4, maxPR: 2, shadow: 2048, dust: 1400, tufts: 420, stones: 240, blades: 34, far: 110 } : { high: false, grid: 96, msaa: 2, maxPR: 1.6, shadow: 1024, dust: 600, tufts: 200, stones: 110, blades: 20, far: 75 };
 const canvas = $('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
-renderer.toneMapping = THREE.NoToneMapping; renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.info.autoReset = true;
+if (TOUCH) { const k = 'shadowmap_pars_fragment', c = THREE.ShaderChunk[k], a = c.indexOf('#if defined( SHADOWMAP_TYPE_PCF )'), b = c.indexOf('#elif defined( SHADOWMAP_TYPE_PCF_SOFT )'); if (a > 0 && b > a) THREE.ShaderChunk[k] = c.slice(0, a) + `#if defined( SHADOWMAP_TYPE_PCF )
+  vec2 tx = .8 / shadowMapSize; shadow = (texture2DCompare(shadowMap, shadowCoord.xy + tx * vec2(.45, 1.), shadowCoord.z) + texture2DCompare(shadowMap, shadowCoord.xy + tx * vec2(-1., .45), shadowCoord.z) + texture2DCompare(shadowMap, shadowCoord.xy + tx * vec2(-.45, -1.), shadowCoord.z) + texture2DCompare(shadowMap, shadowCoord.xy + tx * vec2(1., -.45), shadowCoord.z)) * .25;
+` + c.slice(b); } // four looks at the shadow instead of a couple of dozen
+renderer.toneMapping = THREE.NoToneMapping; renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.shadowMap.enabled = true; renderer.shadowMap.type = TOUCH ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap; renderer.info.autoReset = true;
 const ANISO = Math.min(HIGH ? 8 : 4, renderer.capabilities.getMaxAnisotropy());
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(62, 1, .12, 4200), post = makePost(renderer, Q);
 const sunL = new THREE.DirectionalLight(0xffffff, 1); sunL.castShadow = true; sunL.shadow.mapSize.set(Q.shadow, Q.shadow); { const c = sunL.shadow.camera; c.left = c.bottom = -4.2; c.right = c.top = 4.2; c.near = 1; c.far = 160; sunL.shadow.bias = -.0006; sunL.shadow.normalBias = .012; } scene.add(sunL, sunL.target);
@@ -6031,7 +6100,7 @@ function lightScene() {
   const es = new THREE.Scene(), m = sky.clone(); m.material = sky.material.clone(); Object.assign(m.material.uniforms, U, { uEnv: { value: 1 } }); es.add(m); const pm = new THREE.PMREMGenerator(renderer), old = envRT; envRT = pm.fromScene(es, 0, .1, 100); scene.environment = envRT.texture; scene.environmentIntensity = .85; pm.dispose(); old?.dispose();
 }
 const wm = new THREE.Matrix4();
-function setChar(i) { S.ci = i; rider.rag = null; rider.build(CHARS[i]); rider.cab = veh?.s.kind === 'buggy'; if (unlocked(CHARS[i])) { S.ciOk = i; store.set('c', i); } }
+function setChar(i) { S.ci = i; rider.rag = null; rider.build(CHARS[i], TOUCH ? .72 : 1); rider.cab = veh?.s.kind === 'buggy'; if (unlocked(CHARS[i])) { S.ciOk = i; store.set('c', i); } }
 // some riders have to be found first. You can look at them in the garage, but not ride as them
 const UL = store.get('ul', []), unlocked = c => !c.lock || UL.includes(c.lock);
 function unlock(id) { const i = CHARS.findIndex(c => c.lock === id); if (i < 0 || UL.includes(id)) return false; UL.push(id); store.set('ul', UL); if (!rider.rag) setChar(i); say(CHARS[i].n + ' unlocked', 4); $('sub').textContent = 'Now riding as the ' + CHARS[i].n + '. Change riders on the main screen'; Snd.chime([392, 523, 659, 784, 1047]); for (let k = 0; k < 40; k++) { const a = k / 40 * 6.283; dust.emit(v3(veh.pos.x + Math.sin(a) * .8, veh.pos.y + Math.random(), veh.pos.z + Math.cos(a) * .8), v3(veh.vel.x + Math.sin(a) * 2.5, 2 + Math.random() * 3, veh.vel.z + Math.cos(a) * 2.5), true, 1.2, .03, 1); } ui(); return true; }
@@ -6259,17 +6328,21 @@ function setTier(t) {
   const m = [1024, HIGH ? 2048 : 1024, 2048][t]; if (sunL.shadow.mapSize.x !== m) { sunL.shadow.mapSize.set(m, m); sunL.shadow.map?.dispose(); sunL.shadow.map = null; }
   scatter.k = [.35, .75, 1][t]; PROPS.k = [.6, .85, 1][t]; scatter.reset(); PROPS.reset(); TRK.view?.reset(); world.wide = [70, 90, 120][t]; lim(); pr = Math.min(pr, prMax);
 }
-function setGfx(g) { S.gfx = g; store.set('gfx', g); tier = -1; pr = 9; setTier(g === 'smooth' ? 0 : g === 'high' ? 2 : HIGH ? 2 : 1); pr = prMax; pace.reset(); if (resize()) redraw(); }
+function setGfx(g) { S.gfx = g; store.set('gfx', g); tier = -1; pr = 9; setTier(g === 'smooth' ? 0 : g === 'high' ? 2 : clamp(store.get('tier', HIGH ? 2 : 0) | 0, 0, HIGH ? 2 : 1)); pr = prMax; pace.reset(); if (resize()) redraw(); }
 // Frame pacing. Drops resolution quickly when frames run long, climbs back carefully, and backs off if
 // lowering the resolution makes no difference (a phone in low-power mode is capped at 30 whatever we do).
 const pace = { n: 0, sum: 0, bad: 0, good: 0, hold: 0, prev: 0, lock: false, dt: 1 / 60,
-  reset() { this.n = this.sum = this.bad = this.good = 0; this.hold = 1; this.prev = 0; this.lock = false; },
+  easy: 0, trial: 0, down() { const t = tier - 1; if (this.trial > 0) store.set('tcap', t); this.trial = 0; setTier(t); store.set('tier', t); pr = Math.min(prMax, .95); this.prev = 0; resize(); this.hold = 1; },
+  reset() { this.easy = 0; this.n = this.sum = this.bad = this.good = 0; this.hold = 1; this.prev = 0; this.lock = false; },
   smooth(raw) { this.dt += (raw - this.dt) * (Math.abs(raw - this.dt) < this.dt * .35 ? .12 : 1); return clamp(this.dt, .001, .05); },
   tick(raw) {
     if (raw > .25 || this.lock) return; if ((this.hold -= raw) > 0) return; this.n++; this.sum += raw; if (this.sum < .6) return; const ms = this.sum / this.n * 1000; this.n = this.sum = 0;
-    if (ms > 19.5) { this.good = 0; if (++this.bad < 2 && ms < 40) return; this.bad = 0; if (this.prev && ms > this.prev * .93 && pr <= prMax * .76) { this.lock = true; pr = Math.min(prMax, 1); resize(); return; } this.prev = ms;
-      const prMin = tier && S.gfx === 'auto' ? .75 : .6; if (pr <= prMin * 1.08) { if (S.gfx === 'auto' && tier > 0) { setTier(tier - 1); pr = Math.min(prMax, .95); this.prev = 0; resize(); this.hold = 1; } return; } this.cap = pr * .95; pr = Math.max(prMin, pr * clamp(Math.sqrt(16.5 / ms), .68, .92)); resize(); this.hold = .25;
-    } else { this.bad = 0; if (ms < 17.6 && pr < prMax && ++this.good > (pr * 1.12 > (this.cap || 9) ? 60 : 8)) { this.good = 0; this.prev = 0; pr = Math.min(prMax, pr * 1.1); resize(); } }
+    if (this.trial > 0) this.trial--;
+    if (ms > 19.5) { this.good = this.easy = 0; if (++this.bad < 2 && ms < 40) return; this.bad = 0; if (this.prev && ms > this.prev * .93 && pr <= prMax * .76) { if (S.gfx === 'auto' && tier > 0) return this.down(); this.lock = true; pr = Math.min(prMax, 1); resize(); return; } this.prev = ms;
+      const prMin = tier && S.gfx === 'auto' ? .75 : TOUCH ? .5 : .6; if (pr <= prMin * 1.08) { if (S.gfx === 'auto' && tier > 0) this.down(); return; } this.cap = pr * .95; pr = Math.max(prMin, pr * clamp(Math.sqrt(16.5 / ms), .68, .92)); resize(); this.hold = .25;
+    } else { this.bad = 0; // a phone starts light. If that is easy for a while, the finer picture gets one try
+      const top = HIGH ? 2 : 1; if (S.gfx === 'auto' && tier < top && S.mode === 'play' && ms < 17.6 && pr >= prMax * .98 && store.get('tcap', top) > tier && ++this.easy > 16) { this.easy = this.good = 0; this.trial = 30; setTier(tier + 1); store.set('tier', tier); pr = prMax; resize(); this.hold = .5; return; }
+      if (ms < 17.6 && pr < prMax && ++this.good > (pr * 1.12 > (this.cap || 9) ? 60 : 8)) { this.good = 0; this.prev = 0; pr = Math.min(prMax, pr * 1.1); resize(); } }
   } };
 // The canvas keeps one size and only the picture drawn behind the scenes changes sharpness. Resizing the canvas itself wipes it, which showed as a black flash
 let cvW = 0, cvH = 0;
@@ -6277,7 +6350,7 @@ function resize() { W = innerWidth || 2; HH = innerHeight || 2; const k = Math.m
 function redraw() { if (S.t > 0 && !S.hold) post.render(scene, camera); }
 function warmUp() { // draw every object once behind the loading screen, so nothing has to be prepared mid-ride
   const off = [], cull = [], inst = []; scene.traverse(o => { if (!o.visible) { off.push(o); o.visible = true; } if (o.frustumCulled) { cull.push(o); o.frustumCulled = false; } if (o.isInstancedMesh && !o.count) { inst.push(o); o.count = 1; } });
-  camera.updateMatrixWorld(); post.render(scene, camera); for (const o of off) o.visible = false; for (const o of cull) o.frustumCulled = true; for (const o of inst) o.count = 0;
+  camera.updateMatrixWorld(); if (TOUCH && S.gfx === 'auto') { const m = terrain.material; terrain.material = tier ? terrain.userData.low() : terrain.userData.full; post.render(scene, camera); terrain.material = m; } post.render(scene, camera); for (const o of off) o.visible = false; for (const o of cull) o.frustumCulled = true; for (const o of inst) o.count = 0;
 }
 addEventListener('resize', () => { if (tier >= 0) { lim(); pr = Math.min(pr, prMax); } if (resize()) redraw(); });
 function frame(dt, draw = true) {
@@ -6550,7 +6623,7 @@ function shadeIM() { const g = new THREE.PlaneGeometry(1, 1).rotateX(-1.5708), m
 function shadeAt(im, i, v, p) { const gy = surf(p.x, p.z, bn, p.y + .5), hh = Math.max(0, p.y - gy), s = (v.two ? 1.1 : v.s.kind === 'quad' ? 1.6 : 2.7) * (1 + hh * .12), z = (v.two ? 2.1 : v.s.kind === 'quad' ? 2 : 4) * (1 + hh * .08), f = v3(v.F.x, 0, v.F.z).normalize(), x = v3().crossVectors(bn, f).normalize(); f.crossVectors(x, bn); bm4.makeBasis(x.multiplyScalar(s), bn, f.multiplyScalar(z)).setPosition(p.x, gy + .06, p.z); im.setMatrixAt(i, bm4); }
 function makeBots(k) {
   const sp = SPECS[S.vi]; if (race.bots.length === k && race.bots[0]?.v.s === sp && race.ch === S.ci) return; dropBots(); race.ch = S.ci; const others = CHARS.map((c, i) => i).filter(i => i !== S.ci && unlocked(CHARS[i]));
-  for (let i = 0; i < k; i++) { const v = new Vehicle(sp), b = { v, bot: i, name: BOTNAME[i], mats: botPaint(i), ph: i * 1.7 }; scene.add(v.root); v.root.position.set(0, 0, 0); v.root.updateMatrixWorld(true); const gr = [1, -1].map(q => v.root.userData.grips(q)); b.R = new Rider(); b.R.cab = sp.kind === 'buggy'; b.R.build(CHARS[others[i % others.length]], TOUCH ? .5 : .62); b.m = { id: i * 2.3 }; b.R.solve(pose(sp.kind, { stand: .3, lean: 0, pitch: 0, bob: 0, sway: 0, steer: 0, trick: 0, tk: 0, foot: 0, brake: 0 }, gr, sp.seat), new THREE.Matrix4()); b.R.draw(); for (const e of b.R.g.children) e.frustumCulled = true; v.root.add(b.R.g); const by = new Map(); v.root.traverse(o => { if (o.isMesh) { const m = b.mats.get(o.material); if (m) o.material = m; } }); void by; race.bots.push(b); }
+  for (let i = 0; i < k; i++) { const v = new Vehicle(sp), b = { v, bot: i, name: BOTNAME[i], mats: botPaint(i), ph: i * 1.7 }; scene.add(v.root); v.root.position.set(0, 0, 0); v.root.updateMatrixWorld(true); const gr = [1, -1].map(q => v.root.userData.grips(q)); b.R = new Rider(); b.R.cab = sp.kind === 'buggy'; b.R.build(CHARS[others[i % others.length]], TOUCH ? .5 : .62); b.m = { id: i * 2.3 }; b.R.solve(pose(sp.kind, { stand: .3, lean: 0, pitch: 0, bob: 0, sway: 0, steer: 0, trick: 0, tk: 0, foot: 0, brake: 0 }, gr, sp.seat), new THREE.Matrix4()); b.R.draw(); for (const e of b.R.g.children) e.frustumCulled = true; v.root.add(b.R.g); const by = new Map(); v.root.traverse(o => { if (o.isMesh) { const m = b.mats.get(o.material); if (m) o.material = m; } }); void by; if (TOUCH) thin(v.root, b.R.g); race.bots.push(b); }
   if (!race.shade) race.shade = shadeIM();
 }
 function gridSlot(T, k) { const kd = SPECS[S.vi].kind, c = race.net ? 2 : kd === 'bike' ? 4 : kd === 'quad' ? 3 : 2, gap = [0, 0, 4.2, 2.9, 2.2][c], row = Math.floor(k / c); return { s: -3 - row * (c === 2 ? 8 : 5), l: ((k % c) - (c - 1) / 2) * gap }; }
@@ -6648,17 +6721,17 @@ const net = { on: false, code: '', name: String(store.get('name', '') || '').sli
 const now = () => performance.now(), rkey = r => r ? r.n + '.' + r.by : '', num = (x, d = 0) => Number.isFinite(x) ? x : d, cleanName = s => String(s ?? '').replace(/[^\p{L}\p{N} ._-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 12);
 const myWhere = () => S.mode !== 'play' || baking ? 0 : TRK.on ? 2 + TRACKS.indexOf(TRK.on) : 1;
 
-// ---- a very small MQTT client: connect, listen to one topic, send to it
+// ---- a very small MQTT client: connect, listen to some topics, send
 function link(url, topic, got, state) {
-  let ws = null, buf = new Uint8Array(0), ping = 0, last = 0, wait = 1200, dead = false; const te = new TextEncoder(), str = s => { const b = te.encode(s); return [b.length >> 8, b.length & 255, ...b]; };
+  let ws = null, buf = new Uint8Array(0), ping = 0, last = 0, wait = 1200, dead = false; const tops = new Set([].concat(topic)); topic = [...tops][0]; const te = new TextEncoder(), str = s => { const b = te.encode(s); return [b.length >> 8, b.length & 255, ...b]; };
   const pack = (h, ...parts) => { let n = parts.reduce((a, p) => a + p.length, 0); const o = [h]; do { let d = n % 128; n = Math.floor(n / 128); if (n) d |= 128; o.push(d); } while (n); const out = new Uint8Array(o.length + parts.reduce((a, p) => a + p.length, 0)); out.set(o); let i = o.length; for (const p of parts) { out.set(p, i); i += p.length; } return out; };
-  const L0 = { up: false, send(b) { if (L0.up && ws.readyState === 1 && ws.bufferedAmount < 60000) ws.send(pack(0x30, str(topic), b)); }, close() { dead = true; clearInterval(ping); try { if (ws.readyState === 1) ws.send(new Uint8Array([0xe0, 0])); ws.close(); } catch {} L0.up = false; } };
+  const listen = l => { for (let i = 0; i < l.length; i += 8) ws.send(pack(0x82, [0, 1], ...l.slice(i, i + 8).flatMap(t => [str(t), [0]]))); }, L0 = { up: false, sub(t, again) { if (tops.has(t) && !again) return; tops.add(t); if (L0.up && ws.readyState === 1) listen([t]); }, pub(t, b, keep) { if (L0.up && ws.readyState === 1 && ws.bufferedAmount < 60000) ws.send(pack(keep ? 0x31 : 0x30, str(t), b)); }, send(b) { if (L0.up && ws.readyState === 1 && ws.bufferedAmount < 60000) ws.send(pack(0x30, str(topic), b)); }, close() { dead = true; clearInterval(ping); try { if (ws.readyState === 1) ws.send(new Uint8Array([0xe0, 0])); ws.close(); } catch {} L0.up = false; } };
   const open = () => {
     if (dead) return; buf = new Uint8Array(0); try { ws = new WebSocket(url, 'mqtt'); } catch { return; } const w = ws; w.binaryType = 'arraybuffer'; const slow = setTimeout(() => { if (!L0.up) w.close(); }, 9000);
     w.onopen = () => { last = now(); w.send(pack(0x10, str('MQTT'), [4, 2, 0, 40], str('dr' + Math.random().toString(36).slice(2, 14)))); clearInterval(ping); ping = setInterval(() => { if (now() - last > 65000) w.close(); else if (w.readyState === 1) w.send(new Uint8Array([0xc0, 0])); }, 20000); };
     w.onmessage = e => { last = now(); const a = new Uint8Array(e.data), b = new Uint8Array(buf.length + a.length); b.set(buf); b.set(a, buf.length); buf = b; if (buf.length > 262144) return w.close();
       for (;;) { let n = 0, m = 1, i = 1, c; do { if (i >= buf.length) return; c = buf[i++]; n += (c & 127) * m; m *= 128; } while (c & 128 && i < 5); if (buf.length < i + n) return; const h = buf[0] >> 4, q = buf.subarray(i, i + n);
-        if (h === 2) { if (q[1]) return w.close(); w.send(pack(0x82, [0, 1], str(topic), [0])); } else if (h === 9) { clearTimeout(slow); L0.up = true; wait = 1200; state(); } else if (h === 3) { const tl = q[0] * 256 + q[1]; got(q.slice(2 + tl + ((buf[0] >> 1) & 3 ? 2 : 0))); } buf = buf.slice(i + n); } };
+        if (h === 2) { if (q[1]) return w.close(); listen([...tops]); } else if (h === 9) { clearTimeout(slow); if (!L0.up) { L0.up = true; wait = 1200; state(); } } else if (h === 3) { const tl = q[0] * 256 + q[1]; got(q.slice(2 + tl + ((buf[0] >> 1) & 3 ? 2 : 0)), new TextDecoder().decode(q.subarray(2, 2 + tl)), !!(buf[0] & 1)); } buf = buf.slice(i + n); } };
     w.onclose = () => { clearTimeout(slow); clearInterval(ping); if (w !== ws) return; const was = L0.up; L0.up = false; if (was) state(); if (!dead) { setTimeout(open, wait); wait = Math.min(20000, wait * 1.7); } }; w.onerror = () => {};
   }; open(); return L0;
 }
@@ -6669,7 +6742,7 @@ async function joinRoom(code, made) {
   if (net.on || net.busy) return; code = String(code).toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/0/g, 'O').replace(/1/g, 'I'); net.err = ''; code = [...code].filter(c => NCHAR.includes(c)).join('');
   if (code.length !== 5) { net.err = 'A room code has 5 letters and numbers, like ' + newCode() + '.'; return netUi(); } if (!crypto.subtle || !window.WebSocket) { net.err = 'This browser cannot play online. Open the app instead.'; return netUi(); }
   net.busy = true; netUi(); try { const te = new TextEncoder(), k = await crypto.subtle.importKey('raw', te.encode(code), 'PBKDF2', false, ['deriveBits']), b = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: te.encode('dune-riders-room'), iterations: 200000 }, k, 384)); net.key = await crypto.subtle.importKey('raw', b.slice(16), 'AES-GCM', false, ['encrypt', 'decrypt']); net.topic = 'dune-riders/' + [...b.slice(0, 16)].map(x => x.toString(16).padStart(2, '0')).join(''); } catch { net.busy = false; net.err = 'This browser cannot play online. Open the app instead.'; return netUi(); }
-  Object.assign(net, { on: true, busy: false, code, made: !!made, t0: now(), race: null, rk: '', rd: '', lost: 0 }); net.peers.clear(); net.seen.clear(); store.set('room', code); net.links = NCFG.brokers.map(u => link(u, net.topic, b => fromLink(b), () => { if (!net.on) return; hello(); netUi(); }));
+  Object.assign(net, { on: true, busy: false, code, made: !!made, auto: false, t0: now(), race: null, rk: '', rd: '', lost: 0 }); net.peers.clear(); net.seen.clear(); store.set('room', code); net.links = NCFG.brokers.map(u => link(u, net.topic, b => fromLink(b), () => { if (!net.on) return; hello(); netUi(); }));
   net.iv = setInterval(netTick, 50); netUi(); ui();
 }
 function leaveRoom() {
@@ -6693,9 +6766,9 @@ function take(d, via) {
 }
 
 // ---- who everyone is and what they are doing. Sent whole each time, so a lost message never matters
-function myInfo() { const d = {}; for (const p of net.peers.values()) if (p.dmin < 1e12) d[p.id] = Math.round(p.dmin); return { v: NETV, n: net.name || 'Rider', h: SPECS[S.vi].id, c: unlocked(CHARS[S.ci]) ? S.ci : S.ciOk || 0, l: S.li, w: myWhere(), hid: document.hidden ? 1 : 0, r: net.race, rk: net.rk, rd: net.rd, dn: race.net && race.me ? race.me.done || 0 : 0, be: race.net && race.me?.best || 0, d }; }
+function myInfo() { const d = {}; for (const p of net.peers.values()) if (p.dmin < 1e12) d[p.id] = Math.round(p.dmin); return { v: NETV, n: net.name || 'Rider', h: SPECS[S.vi].id, c: unlocked(CHARS[S.ci]) ? S.ci : S.ciOk || 0, l: S.li, w: myWhere(), hid: document.hidden ? 1 : 0, r: net.race, rk: net.rk, rd: net.rd, u: fr.me?.p, dn: race.net && race.me ? race.me.done || 0 : 0, be: race.net && race.me?.best || 0, d }; }
 function takeInfo(p, i) {
-  if (!i || typeof i !== 'object') return; const first = !p.info; p.old = i.v !== NETV; p.info = { n: cleanName(i.n) || 'Rider', h: Math.max(0, SPECS.findIndex(s => s.id === i.h)), c: clamp(num(i.c) | 0, 0, CHARS.length - 1), l: clamp(num(i.l) | 0, 0, LIVERIES.length - 1), w: num(i.w) | 0, hid: !!i.hid, rk: String(i.rk || ''), rd: String(i.rd || ''), dn: Math.max(0, num(i.dn)), be: Math.max(0, num(i.be)) };
+  if (!i || typeof i !== 'object') return; const first = !p.info; p.old = i.v !== NETV; p.info = { n: cleanName(i.n) || 'Rider', h: Math.max(0, SPECS.findIndex(s => s.id === i.h)), c: clamp(num(i.c) | 0, 0, CHARS.length - 1), l: clamp(num(i.l) | 0, 0, LIVERIES.length - 1), w: num(i.w) | 0, hid: !!i.hid, rk: String(i.rk || ''), rd: String(i.rd || ''), u: /^[\w-]{87}$/.test(i.u) ? i.u : '', dn: Math.max(0, num(i.dn)), be: Math.max(0, num(i.be)) };
   if (i.d && Number.isFinite(i.d[net.id])) p.mine = i.d[net.id]; if (p.old) { if (first) netUi(); return; } if (first) { S.mode === 'play' && !(S.cd > 0) && !S.over && say(p.info.n + ' joined', 2); Snd.chime([523, 784]); }
   const r = i.r, c = net.race; if (r && Number.isInteger(r.n) && Number.isInteger(r.by) && trkOf(r.t) && Array.isArray(r.list) && r.list.length <= NMAX) { const q = { n: r.n, by: r.by, ck: num(r.ck), go: num(r.go), t: r.t, laps: clamp(num(r.laps, 3) | 0, 1, 9), list: r.list.filter(Number.isInteger) }; if (!c || q.n > c.n || q.n === c.n && q.by < c.by) { net.race = q; net.raceAt = now(); } else if (rkey(q) === rkey(c) && q.go && (!c.go || q.ck < c.ck)) { c.go = q.go; c.ck = q.ck; } }
   netUi(); if (race.net && S.over) finishList();
@@ -6753,7 +6826,7 @@ const netPlace = me => 1 + race.list.filter(r => r !== me && !r.gone && r.done &
 // ---- friends on screen
 const tagTex = (n, c) => { const k = document.createElement('canvas'); k.width = 320; k.height = 72; const g = k.getContext('2d'); g.font = '900 46px "Saira Condensed","Arial Narrow",sans-serif'; const w = Math.min(300, g.measureText(n).width + 44); g.fillStyle = 'rgba(21,19,15,.78)'; g.fillRect(160 - w / 2, 4, w, 58); g.fillStyle = c; g.fillRect(160 - w / 2, 62, w, 7); g.fillStyle = '#f4f1ea'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n, 160, 35, 270); const t = new THREE.CanvasTexture(k); t.colorSpace = THREE.SRGBColorSpace; return t; };
 function unRide(p) { const b = p.ride; if (!b) return; p.ride = null; scene.remove(b.v.root, b.tag); b.v.root.traverse(o => o.geometry?.dispose()); b.R.sk.dispose(); for (const m of b.mats.values()) { m.map?.dispose(); m.dispose(); } b.tag.material.map.dispose(); b.tag.material.dispose(); }
-function makeRide(p) { unRide(p); const i = p.info, sp = SPECS[i.h], v = new Vehicle(sp), l = LIVERIES[i.l], b = { v, mats: paintSet(l, String(10 + p.id % 89)), m: { id: p.id % 7 }, key: [i.h, i.c, i.l, i.n].join() }; scene.add(v.root); v.root.updateMatrixWorld(true); const gr = [1, -1].map(q => v.root.userData.grips(q)); b.R = new Rider(); b.R.cab = sp.kind === 'buggy'; b.R.build(CHARS[i.c], TOUCH ? .5 : .62); b.R.solve(pose(sp.kind, { stand: .3, lean: 0, pitch: 0, bob: 0, sway: 0, steer: 0, trick: 0, tk: 0, foot: 0, brake: 0 }, gr, sp.seat), new THREE.Matrix4()); b.R.draw(); for (const e of b.R.g.children) e.frustumCulled = true; v.root.add(b.R.g); v.root.traverse(o => { if (o.isMesh) { const m = b.mats.get(o.material); if (m) o.material = m; } });
+function makeRide(p) { unRide(p); const i = p.info, sp = SPECS[i.h], v = new Vehicle(sp), l = LIVERIES[i.l], b = { v, mats: paintSet(l, String(10 + p.id % 89)), m: { id: p.id % 7 }, key: [i.h, i.c, i.l, i.n].join() }; scene.add(v.root); v.root.updateMatrixWorld(true); const gr = [1, -1].map(q => v.root.userData.grips(q)); b.R = new Rider(); b.R.cab = sp.kind === 'buggy'; b.R.build(CHARS[i.c], TOUCH ? .5 : .62); b.R.solve(pose(sp.kind, { stand: .3, lean: 0, pitch: 0, bob: 0, sway: 0, steer: 0, trick: 0, tk: 0, foot: 0, brake: 0 }, gr, sp.seat), new THREE.Matrix4()); b.R.draw(); for (const e of b.R.g.children) e.frustumCulled = true; v.root.add(b.R.g); v.root.traverse(o => { if (o.isMesh) { const m = b.mats.get(o.material); if (m) o.material = m; } }); if (TOUCH) thin(v.root, b.R.g);
   b.tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: tagTex(i.n, l.a), transparent: true, depthWrite: false, fog: false, toneMapped: false })); b.tag.renderOrder = 11; scene.add(b.tag); p.ride = b; return b; }
 const nq = new Quat(), nn = v3(), nh = v3(), nm = new THREE.Matrix4(), nw = new THREE.Quaternion(), ne = new THREE.Euler(), nf = v3(), nx = v3(), ns1 = v3(1, 1, 1), no = v3();
 function sample(p, out) { // the rider a moment ago, on a smooth curve between the messages either side
@@ -6784,17 +6857,109 @@ const PLACE_ = w => w === 1 ? 'Riding in the desert' : w > 1 && TRACKS[w - 2] ? 
 function netState() { const up = linksUp(), t = now() - net.t0; if (!up && !net.peers.size) return t > 8000 ? 'Can\u2019t get online. Check the internet, and play from the app rather than a shared page. Still trying.' : 'Going online'; if (!net.peers.size) return net.made || t < 7000 ? net.made ? 'Send your friends the code or the link. They show up here when they join.' : 'Looking for your friends' : `Nobody is in room ${net.code} yet. Check the code, or wait here.`; return 'Everyone here can start a race. In the desert you all share the same map.'; }
 let netH = '';
 function netUi() {
-  document.body.classList.toggle('net', net.on); document.body.classList.toggle('netrace', !!race.net); const c = net.peers.size + 1; $('mNet').textContent = net.on ? `Room ${net.code}: ${c}` : 'Multiplayer'; $('pNet').textContent = net.on ? `Friends: ${c}` : 'Multiplayer'; { const w = !!race.net && raceBusy(); $('again').disabled = w; $('again').textContent = race.net ? w ? 'Friends still racing' : 'Race again' : 'Ride again'; } if (S.dlg !== 'net') return;
-  $('nOut').hidden = net.on; $('nIn').hidden = !net.on; $('nErr').textContent = net.err; $('nMake').disabled = $('nJoin').disabled = !!net.busy; if (!net.on) return; $('nCode').textContent = net.code; $('nMsg').textContent = netState(); const busy = raceBusy(); $('nRace').disabled = busy; $('nRace').textContent = busy ? 'Race going' : 'Pick a race'; $('nRide').textContent = S.mode === 'play' ? 'Keep riding' : 'Ride together'; if (!busy && net.err.startsWith('A race')) net.err = '';
-  const rows = [{ n: net.name || 'Rider', s: 'You', c: LIVERIES[S.li].a }, ...[...net.peers.values()].filter(p => p.info).map(p => ({ id: p.id, n: p.info.n, c: LIVERIES[p.info.l].a, s: p.old ? 'Has a different version. Update both games' : p.info.hid ? 'Looking at something else' : PLACE_(p.info.w) + (p.direct || !NCFG.direct ? '' : now() - p.at < 9000 ? ', connecting' : ', slower connection'), go: !p.old && !busy && p.info.w === 1 && !!p.safe }))], h = JSON.stringify(rows); if (h === netH && $('nRows').children.length) return; netH = h;
-  $('nRows').replaceChildren(...rows.map(r => { const li = document.createElement('li'), i = document.createElement('i'), d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span'); i.style.background = r.c; b.textContent = r.n; s.textContent = r.s; d.append(b, s); li.append(i, d); if (r.go) { const g = document.createElement('button'); g.type = 'button'; g.textContent = 'Go to'; g.onclick = () => { const p = net.peers.get(r.id); if (p) goTo(p); }; li.append(g); } return li; }));
+  document.body.classList.toggle('net', net.on); document.body.classList.toggle('netrace', !!race.net); const c = net.peers.size + 1; $('mNet').textContent = net.on ? `Room ${net.code}: ${c}` : 'Multiplayer' + (badge() ? ` (${badge()})` : ''); $('pNet').textContent = net.on ? `Friends: ${c}` : 'Multiplayer'; { const w = !!race.net && raceBusy(); $('again').disabled = w; $('again').textContent = race.net ? w ? 'Friends still racing' : 'Race again' : 'Ride again'; } if (S.dlg !== 'net') return;
+  frUi(); const rt = fr.tab === 'room'; $('nOut').hidden = net.on || !rt; $('nIn').hidden = !net.on || !rt; $('nLeave').hidden = !rt; $('nErr').textContent = rt ? net.err : ''; $('nMake').disabled = $('nJoin').disabled = !!net.busy; if (!net.on) return; $('nCode').textContent = net.code; $('nMsg').textContent = netState(); const busy = raceBusy(); $('nRace').disabled = busy; $('nRace').textContent = busy ? 'Race going' : 'Pick a race'; $('nRide').textContent = S.mode === 'play' ? 'Keep riding' : 'Ride together'; if (!busy && net.err.startsWith('A race')) net.err = '';
+  const rows = [{ n: net.name || 'Rider', s: 'You', c: LIVERIES[S.li].a }, ...[...net.peers.values()].filter(p => p.info).map(p => ({ id: p.id, n: p.info.n, c: LIVERIES[p.info.l].a, s: p.old ? 'Has a different version. Update both games' : p.info.hid ? 'Looking at something else' : PLACE_(p.info.w) + (p.direct || !NCFG.direct ? '' : now() - p.at < 9000 ? ', connecting' : ', slower connection'), go: !p.old && !busy && p.info.w === 1 && !!p.safe, u: p.info.u, f: p.info.u ? fr.list.find(f => f.p === p.info.u)?.st || 'new' : '' }))], h = JSON.stringify(rows); if (h === netH && $('nRows').children.length) return; netH = h;
+  $('nRows').replaceChildren(...rows.map(r => { const li = document.createElement('li'), i = document.createElement('i'), d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span'); i.style.background = r.c; b.textContent = r.n; s.textContent = r.s; d.append(b, s); li.append(i, d); if (['new', 'in', 'no'].includes(r.f)) { const g = document.createElement('button'); g.type = 'button'; g.className = 'soft'; g.textContent = r.f === 'in' ? 'Accept friend' : 'Add friend'; g.onclick = () => askFriend(r.u, r.n); li.append(g); } if (r.go) { const g = document.createElement('button'); g.type = 'button'; g.textContent = 'Go to'; g.onclick = () => { const p = net.peers.get(r.id); if (p) goTo(p); }; li.append(g); } return li; }));
 }
-function openNet() { if (baking) return; const f = S.mode === 'play' && !S.over && S.paused && !S.dlg ? 'pause' : S.dlgFrom; netH = ''; openDlg('net'); S.dlgFrom = S.mode === 'play' && !S.over ? 'pause' : null; void f; $('nName').value = net.name; if (!net.on && !$('nCodeI').value) $('nCodeI').value = net.invite || ''; netUi(); }
-function netNamed() { const n = cleanName($('nName').value); if (!n) { net.err = 'Type a name first, so your friends know who you are.'; netUi(); $('nName').focus(); return false; } net.name = n; $('nName').value = n; store.set('name', n); return true; }
+function openNet() { if (baking) return; const f = S.mode === 'play' && !S.over && S.paused && !S.dlg ? 'pause' : S.dlgFrom; netH = ''; openDlg('net'); S.dlgFrom = S.mode === 'play' && !S.over ? 'pause' : null; void f; $('nName').value = net.name; fr.err = fr.note = ''; fr.tab = net.on || net.invite ? 'room' : 'friends'; if (fr.invite) { fr.tab = 'friends'; $('fCodeI').value = showCode(fr.invite); fr.invite = ''; } fr.t0 ??= now(); frStart(); if (!net.on && !$('nCodeI').value) $('nCodeI').value = net.invite || ''; netUi(); }
+function netNamed() { const n = cleanName($('nName').value); if (!n) { net.err = 'Type a name first, so your friends know who you are.'; fr.err = net.err; netUi(); $('nName').focus(); return false; } if (net.err.startsWith('Type')) net.err = fr.err = ''; net.name = n; $('nName').value = n; store.set('name', n); return true; }
 $('mNet').onclick = $('pNet').onclick = openNet; $('nX').onclick = closeDlg; $('nMake').onclick = () => { if (netNamed()) joinRoom(newCode(), true); }; $('nJoin').onclick = () => { if (netNamed()) joinRoom($('nCodeI').value, false); }; $('nCodeI').onkeydown = $('nName').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); if ($('nCodeI').value) $('nJoin').click(); else if (e.target === $('nCodeI')) $('nMake').click(); } };
 $('nLeave').onclick = leaveRoom; $('nRace').onclick = () => { S.dlgFrom = null; openRace(); }; $('nRide').onclick = () => { if (S.mode === 'play') { S.dlgFrom = null; closeDlg(); } else { closeDlg(); startRun('free'); } };
-$('nShare').onclick = async () => { const base = /^https:/.test(location.protocol) && /github\.io$/.test(location.hostname) ? location.origin + location.pathname : APP_URL, url = base + '#' + net.code, text = `Ride with me in Dune Riders. Room code: ${net.code}`, b = $('nShare'), done = t => { b.textContent = t; setTimeout(() => { b.textContent = 'Send invite'; }, 2200); }; if (TOUCH && navigator.share) { try { await navigator.share({ title: 'Dune Riders', text, url }); } catch {} return; } try { await navigator.clipboard.writeText(text + '\n' + url); done('Copied'); } catch { net.err = url; netUi(); } };
-{ const h = location.hash.slice(1).toUpperCase(); if (/^[A-Z2-9]{5}$/.test(h)) { net.invite = h; try { history.replaceState(null, '', location.pathname + location.search); } catch {} } }
+async function shareLink(b, tail, text, label) { const base = /^https:/.test(location.protocol) && /github\.io$/.test(location.hostname) ? location.origin + location.pathname : APP_URL, url = base + '#' + tail, done = t => { b.textContent = t; setTimeout(() => { b.textContent = label; }, 2200); }; if (TOUCH && navigator.share) { try { await navigator.share({ title: 'Dune Riders', text, url }); } catch {} return; } try { await navigator.clipboard.writeText(text + '\n' + url); done('Copied'); } catch { net.err = fr.err = url; netUi(); } }
+$('nShare').onclick = () => shareLink($('nShare'), net.code, `Ride with me in Dune Riders. Room code: ${net.code}`, 'Send invite');
+{ const h = location.hash.slice(1).toUpperCase(), f = /^F([A-Z2-9]{8})$/.exec(h); if (f || /^[A-Z2-9]{5}$/.test(h)) { if (f) net.fInvite = f[1]; else net.invite = h; try { history.replaceState(null, '', location.pathname + location.search); } catch {} } }
+
+// ---------- Friends ----------
+// Each player owns a secret key, kept on this device. Its fingerprint is the friend code. Two friends share a key nobody
+// else can work out, and use it to tell each other, through the same free message servers, whether they are playing.
+const fr = { me: null, list: [], links: [], by: new Map(), tab: 'friends', open: store.get('open', 1) !== 0, err: '', note: '', join: null, invite: net.fInvite || '', last: '', at: 0, t: 0 };
+const TE = new TextEncoder(), hex = b => [...b].map(x => x.toString(16).padStart(2, '0')).join(''), b64 = b => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), un64 = s => Uint8Array.from(atob(String(s).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), cat = (...a) => { const o = new Uint8Array(a.reduce((n, x) => n + x.length, 0)); let i = 0; for (const x of a) { o.set(x, i); i += x.length; } return o; };
+const sha = async (...a) => new Uint8Array(await crypto.subtle.digest('SHA-256', cat(...a.map(x => typeof x === 'string' ? TE.encode(x) : x)))), EC = { name: 'ECDH', namedCurve: 'P-256' };
+const aesKey = b => crypto.subtle.importKey('raw', b, 'AES-GCM', false, ['encrypt', 'decrypt']), seal = async (k, m) => { const iv = crypto.getRandomValues(new Uint8Array(12)); return cat(iv, new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, TE.encode(JSON.stringify(m))))); }, unseal = async (k, b) => { try { const m = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12)))); return m && typeof m === 'object' ? m : null; } catch { return null; } };
+const dh = async (priv, pub) => new Uint8Array(await crypto.subtle.deriveBits({ name: 'ECDH', public: await crypto.subtle.importKey('raw', pub, EC, false, []) }, priv, 256));
+const fCode = async pub => [...(await sha('dune-friend', pub)).slice(0, 8)].map(b => NCHAR[b & 31]).join(''), cardOf = async code => ({ topic: 'dune-riders/c/' + hex((await sha('dune-card', code)).slice(0, 16)), key: await aesKey(await sha('dune-card-key', code)) }), showCode = c => c.slice(0, 4) + ' ' + c.slice(4), tidyCode = s => [...String(s).toUpperCase().replace(/0/g, 'O').replace(/1/g, 'I')].filter(c => NCHAR.includes(c)).join('');
+const tick_ = () => fr.t = Math.max(Date.now(), fr.t + 1), okN = () => fr.list.filter(f => f.st === 'ok').length, saveFr = () => store.set('fr', fr.list.map(({ p, n, st, t, mt, seen }) => ({ p, n, st, t, mt, seen })));
+const frSend = (topic, b, keep) => fr.links.forEach(l => l.pub(topic, b, keep)), frUp = () => fr.links.some(l => l.up);
+
+let frWait = null;
+function frStart() { return frWait ??= (async () => { // makes the key the first time, then stays reachable while the game is open
+  if (!crypto.subtle || !window.WebSocket) throw 0; let j = store.get('fme', null); if (!j?.d) { const k = await crypto.subtle.generateKey(EC, true, ['deriveBits']); const { kty, crv, x, y, d } = await crypto.subtle.exportKey('jwk', k.privateKey); j = { kty, crv, x, y, d }; store.set('fme', j); }
+  const priv = await crypto.subtle.importKey('jwk', { ...j, ext: true }, EC, false, ['deriveBits']), pub = cat([4], un64(j.x), un64(j.y)); fr.me = { priv, pub, p: b64(pub), code: await fCode(pub) }; fr.box = 'dune-riders/q/' + hex((await sha('dune-box', pub)).slice(0, 16)) + '/'; fr.card = await cardOf(fr.me.code);
+  for (const f of store.get('fr', []) || []) if (f && typeof f.p === 'string' && ['ok', 'in', 'out', 'no'].includes(f.st) && fr.list.length < 80) try { await pair({ p: f.p, n: cleanName(f.n) || 'Rider', st: f.st, t: num(f.t), mt: num(f.mt), seen: num(f.seen) }); } catch {}
+  const subs = [fr.box + '+', ...fr.list.map(f => f.inT)]; fr.links = NCFG.brokers.map(u => link(u, subs, (b, t, kept) => frGot(b, t, kept).catch(() => {}), () => { frAnnounce(); netUi(); })); fr.iv = setInterval(frTick, 500); netUi(); })().catch(() => { fr.err = 'This browser cannot keep a friends list. Open the app instead.'; netUi(); }); }
+async function pair(f) { const old = fr.list.find(q => q.p === f.p); if (old) return old; const pub = un64(f.p); if (pub.length !== 65 || f.p === fr.me.p) throw 0; const s = await sha(await dh(fr.me.priv, pub), 'dune-pair'), slot = async (k, p) => hex((await sha(s, k, p)).slice(0, 16)); Object.assign(f, { s, key: await aesKey(await sha(s, 'key')), inT: 'dune-riders/p/' + await slot('t', pub), outT: 'dune-riders/p/' + await slot('t', fr.me.pub), reqS: await slot('q', fr.me.pub), on: 0, at: 0 }); const o2 = fr.list.find(q => q.p === f.p); if (o2) return o2; fr.list.push(f); fr.by.set(f.inT, f); fr.links.forEach(l => l.sub(f.inT)); return f; }
+const proof = async (f, t) => hex(await sha(f.s, 'req', String(t)));
+
+// ---- asking, saying yes, saying no
+async function askFriend(p, name) { // p is their public key
+  await frStart(); if (!fr.me) return; if (p === fr.me.p) { fr.err = 'That is your own code. Send it to a friend.'; return netUi(); } let f; try { f = await pair({ p, n: cleanName(name) || 'Rider', st: 'new', t: 0, mt: 0 }); } catch { fr.err = 'That code did not work.'; return netUi(); }
+  if (f.st === 'ok') { fr.note = 'You and ' + f.n + ' are already friends.'; return netUi(); } if (f.st === 'in') return sayYes(f); f.st = 'out'; f.t = tick_(); saveFr(); await sendAsk(f); fr.err = ''; fr.note = 'Request sent to ' + f.n + '. They get it the next time they play.'; netUi(); }
+async function sendAsk(f) { const k = await crypto.subtle.generateKey(EC, true, ['deriveBits']), e = new Uint8Array(await crypto.subtle.exportKey('raw', k.publicKey)), pub = un64(f.p), key = await aesKey(await sha(await dh(k.privateKey, pub), 'dune-ask')); f.askT ??= 'dune-riders/q/' + hex((await sha('dune-box', pub)).slice(0, 16)) + '/' + f.reqS; frSend(f.askT, cat(e, await seal(key, { p: fr.me.p, n: net.name || 'Rider', t: f.t, a: await proof(f, f.t) })), true); f.askAt = now(); }
+async function askCode(raw) { const c = tidyCode(raw); fr.err = fr.note = ''; if (c.length !== 8) { fr.err = 'A friend code has 8 letters and numbers.'; return netUi(); } await frStart(); if (!fr.me) return; if (c === fr.me.code) { fr.err = 'That is your own code. Send it to a friend.'; return netUi(); }
+  const k = await cardOf(c); fr.look = { ...k, code: c, at: now() }; fr.note = 'Looking for that code'; fr.links.forEach(l => l.sub(k.topic, true)); netUi(); }
+function sayYes(f) { f.st = 'ok'; f.on = 0; saveFr(); clearAsk(f); fr.last = ''; frState(f); fr.note = 'You and ' + f.n + ' are friends now.'; fr.err = ''; Snd.chime([523, 659, 784]); netUi(); }
+function sayNo(f) { f.st = 'no'; f.t = Date.now(); saveFr(); clearAsk(f); netUi(); }
+const clearAsk = f => { if (f.boxT) { frSend(f.boxT, new Uint8Array(0), true); f.boxT = null; } };
+async function endFriend(f) { const was = f.st; if (f.askT || was === 'out') { f.askT ??= 'dune-riders/q/' + hex((await sha('dune-box', un64(f.p))).slice(0, 16)) + '/' + f.reqS; frSend(f.askT, new Uint8Array(0), true); } if (was === 'ok') { frSend(f.outT, await seal(f.key, { k: 'no', t: tick_() }), true); } f.st = 'gone'; f.on = 0; f.bye = null; saveFr0(f); netUi(); }
+function saveFr0(f) { fr.list = fr.list.filter(q => q !== f); fr.by.delete(f.inT); saveFr(); }
+
+// ---- what comes in
+async function frGot(b, topic, kept) {
+  if (fr.look && topic === fr.look.topic) { const l = fr.look, m = b.length > 28 && b.length < 2000 ? await unseal(l.key, b) : null; if (!m || fr.look !== l) return; const p = un64(m.p); if (await fCode(p) !== l.code || fr.look !== l) return; fr.look = null; return askFriend(b64(p), m.n); }
+  if (topic.startsWith(fr.box)) { if (b.length < 100 || b.length > 2000) return; const m = await unseal(await aesKey(await sha(await dh(fr.me.priv, b.slice(0, 65)), 'dune-ask')), b.slice(65)); if (!m || !Number.isFinite(m.t) || typeof m.p !== 'string' || m.p === fr.me.p) return; const known = fr.list.find(f => f.p === m.p); if (!known && fr.list.filter(f => f.st === 'in').length >= 20) return; const f = await pair({ p: m.p, n: 'Rider', st: 'new', t: 0, mt: 0 }); if (m.a !== await proof(f, m.t)) { if (f.st === 'new') saveFr0(f); return; }
+    f.boxT = topic; if (f.st === 'no' && m.t < f.t + 864e5) return clearAsk(f); const fresh = f.st === 'new' || f.st === 'no'; f.n = cleanName(m.n) || f.n; if (f.st === 'in' && f.mt >= m.t) return; f.mt = Math.max(f.st === 'ok' ? f.mt : 0, m.t); if (f.st === 'ok') { clearAsk(f); return frState(f); } if (f.st === 'out') return sayYes(f); f.st = 'in'; saveFr(); if (fresh) frNote(f.n + ' wants to be friends', 'Open Multiplayer to answer'); return netUi(); }
+  const f = fr.by.get(topic); if (!f || b.length < 28 || b.length > 4000) return; const m = await unseal(f.key, b); if (!m || !Number.isFinite(m.t) || m.t <= f.mt || !['ok', 'out'].includes(f.st)) return;
+  if (m.k === 'no') { if (f.st === 'ok') { f.mt = m.t; if (fr.join === f) fr.join = null; saveFr0(f); netUi(); } return; }
+  if (f.st === 'out') { if (m.k !== 'st' || m.t < f.t - 6e5 && kept) return; f.st = 'ok'; f.mt = m.t; saveFr(); fr.note = f.n + ' said yes. You are friends now.'; frNote(f.n + ' is your friend now', ''); frState(f); }
+  f.mt = m.t; if (m.k === 'kn') return knocked(f, m); if (m.k !== 'st') return; const was = isOn(f), age = kept ? Math.max(0, Date.now() - m.t) : 0; f.n = cleanName(m.n) || f.n; f.seen = kept ? Math.min(Date.now(), m.t) : Date.now(); f.on = m.on ? 1 : 0; f.at = now() - age; f.w = num(m.w) | 0; f.hid = !!m.hid; f.open = !!m.open; f.full = !!m.full; f.r = /^[A-Z2-9]{5}$/.test(m.r) ? m.r : '';
+  if (isOn(f) && !was) { frState(f); if (S.mode === 'play' && S.run === 'free' && !(sayT > 0) && !net.peers.size) say(f.n + ' is online', 2); } if (fr.join === f && f.r) enter(f); saveSoon(); netUi();
+}
+let saveT = 0; const saveSoon = () => { clearTimeout(saveT); saveT = setTimeout(saveFr, 1500); };
+function frNote(a, b) { Snd.chime([659, 880]); if (S.mode === 'play' && !(S.cd > 0) && !S.over) { say(a, 3); $('sub').textContent = b; } }
+const isOn = f => f.st === 'ok' && !!f.on && now() - f.at < 100000;
+
+// ---- telling friends where I am
+const myRoom = () => net.on && fr.open ? net.code : '', stateNow = () => ({ n: net.name || 'Rider', w: myWhere(), hid: document.hidden ? 1 : 0, open: fr.open ? 1 : 0, r: myRoom(), full: net.peers.size >= NMAX - 1 ? 1 : 0 });
+async function frState(f, s = stateNow()) { if (f.st !== 'ok') return; const t = tick_(); fr.t++; const [b, bye] = await Promise.all([seal(f.key, { k: 'st', t, on: 1, ...s }), seal(f.key, { k: 'st', t: t + 1, on: 0, n: s.n })]); if (f.st !== 'ok') return; f.bye = bye; frSend(f.outT, b, true); }
+async function frAnnounce() { if (!fr.me) return; frSend(fr.card.topic, await seal(fr.card.key, { p: fr.me.p, n: net.name || 'Rider' }), true); for (const f of fr.list) { if (f.st === 'ok') frState(f); if (f.st === 'out') sendAsk(f); } }
+function frTick() {
+  const s = stateNow(), j = JSON.stringify(s), t = now(); if (j !== fr.last && t - fr.at > 700 || t - fr.at > 30000) { if (JSON.parse(fr.last || '{}').n !== s.n && fr.last) frAnnounce(); else for (const f of fr.list) frState(f, s); fr.last = j; fr.at = t; }
+  if (fr.look && t - fr.look.at > 9000) { fr.look = null; fr.note = ''; fr.err = frUp() ? 'No rider has that code yet. Check it, and ask your friend to open their Friends page once.' : 'Can\u2019t get online. Check the internet and try again.'; netUi(); }
+  if (fr.join && t - fr.joinAt > 15000) { fr.err = fr.join.n + ' didn\u2019t answer. They may have just closed the game.'; fr.join = null; netUi(); } else if (fr.join && !fr.join.r && t - fr.knockAt > 4000) knock(fr.join);
+  if (net.auto && net.on) { if (net.peers.size) net.alone = t; else if (t - net.alone > 90000) leaveRoom(); }
+  if (fr.follow && net.on) { const p = [...net.peers.values()].find(p => p.info?.u === fr.follow.p); if (p && !p.old && p.info.w === 1 && p.safe && !baking) { fr.follow = null; goTo(p); } else if (t - fr.follow.at > 20000 || p && !p.old && p.info.w !== 1 && t - fr.follow.at > 4000) { fr.follow = null; if (S.mode !== 'play' && !baking) { S.dlgFrom = null; closeDlg(); startRun('free'); } if (p) say(p.info.n + (p.info.w > 1 ? ' is on ' + TRACKS[p.info.w - 2]?.title : ' is in the garage'), 3); } } else if (!net.on && !net.busy) fr.follow = null;
+  if (S.dlg === 'net' && t - (fr.uiAt || 0) > 5000) { fr.uiAt = t; netUi(); }
+}
+addEventListener('pagehide', () => { for (const f of fr.list) if (f.bye) frSend(f.outT, f.bye, true); }); addEventListener('pageshow', e => { if (e.persisted && fr.me) frAnnounce(); }); document.addEventListener('visibilitychange', () => { if (!document.hidden) { fr.last = ''; fr.at = 0; } });
+
+// ---- joining a friend, no code needed: knock, their game opens a room by itself and says which
+async function knock(f) { fr.knockAt = now(); frSend(f.outT, await seal(f.key, { k: 'kn', t: tick_() }), false); }
+function joinFriend(f) { fr.err = fr.note = ''; if (net.on && f.r === net.code) { const p = [...net.peers.values()].find(p => p.info?.u === f.p); if (p?.safe && p.info.w === 1) return goTo(p); fr.tab = 'room'; return netUi(); } fr.join = f; fr.joinAt = now(); if (f.r) enter(f); else { fr.note = 'Joining ' + f.n; knock(f); } netUi(); }
+async function enter(f) { fr.join = null; fr.note = ''; if (net.on && net.code !== f.r) leaveRoom(); await joinRoom(f.r, false); if (!net.on) return; fr.follow = { p: f.p, at: now() }; fr.tab = 'room'; netUi(); }
+function knocked(f, m) { if (!fr.open || Math.abs(Date.now() - m.t) > 6e5 || net.busy) return; if (!net.on) { joinRoom(newCode(), true).then(() => { if (net.on) { net.auto = true; net.alone = now(); fr.last = ''; fr.at = 0; } }); if (S.mode === 'play' && !(S.cd > 0)) say(f.n + ' is joining you', 2.5); } else frState(f); }
+
+// ---- the page
+const ago = t => { const m = (Date.now() - t) / 6e4; return !t ? 'Not seen yet' : m < 60 ? 'Played a moment ago' : m < 1440 ? 'Played ' + Math.round(m / 60) + (Math.round(m / 60) === 1 ? ' hour ago' : ' hours ago') : 'Played ' + Math.round(m / 1440) + (Math.round(m / 1440) === 1 ? ' day ago' : ' days ago'); };
+const friendLine = f => f.st === 'in' ? 'Wants to be friends' : f.st === 'out' ? 'Request sent' : !isOn(f) ? 'Not playing. ' + ago(f.seen) : (f.hid ? 'Looking at something else' : PLACE_(f.w)) + (!f.open ? '. World closed' : f.full ? '. Their room is full' : '');
+let frH = ''; const badge = () => fr.list.filter(f => f.st === 'in').length;
+function frUi() {
+  const ft = fr.tab === 'friends', n = badge(), on = fr.list.filter(isOn).length; for (const [i, b] of [...$('nTabs').children].entries()) { b.classList.toggle('on', (i === 0) === ft); b.setAttribute('aria-pressed', String((i === 0) === ft)); } $('nTabs').children[0].textContent = 'Friends' + (n ? ` (${n} new)` : on ? `: ${on} online` : ''); $('nTabs').children[1].textContent = net.on ? 'Room ' + net.code : 'Room code';
+  $('nFr').hidden = !ft; $('fCode').textContent = fr.me ? showCode(fr.me.code) : '\u2026'; $('fShare').disabled = !fr.me; for (const [i, b] of [...$('fOpen').children].entries()) { b.classList.toggle('on', (i === 0) === fr.open); b.setAttribute('aria-pressed', String((i === 0) === fr.open)); } $('fMsg').textContent = fr.err || fr.note || (fr.me && !frUp() && now() - fr.t0 > 8000 ? 'Can\u2019t get online. Check the internet. Still trying.' : okN() ? '' : 'Add a friend once. After that you can join each other whenever you are both playing, with no room code.'); $('fMsg').classList.toggle('bad', !!fr.err);
+  const L_ = fr.list.filter(f => ['ok', 'in', 'out'].includes(f.st)).sort((a, b) => (b.st === 'in') - (a.st === 'in') || isOn(b) - isOn(a) || (a.st === 'out') - (b.st === 'out') || a.n.localeCompare(b.n)), rows = L_.map(f => [f.p, f.n, friendLine(f), f.st, isOn(f), isOn(f) && f.open && !f.full && !f.hid, fr.join === f, !!f.sure, net.on && f.r === net.code]), h = JSON.stringify(rows); if (h === frH) return; frH = h;
+  $('fRows').replaceChildren(...L_.map((f, i) => { const r = rows[i], li = document.createElement('li'), dot = document.createElement('i'), d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span'); dot.style.background = r[4] ? '#46d267' : f.st === 'in' ? '#ffc21f' : 'transparent'; b.textContent = f.n; s.textContent = r[2]; d.append(b, s); li.append(dot, d); const bt = (t, fn, off, soft) => { const g = document.createElement('button'); g.type = 'button'; g.textContent = t; g.disabled = !!off; if (soft) g.className = 'soft'; g.onclick = fn; li.append(g); };
+    if (f.st === 'in') { bt('Accept', () => { if (netNamed()) sayYes(f); }); bt('No', () => sayNo(f), false, true); } else { if (r[5]) bt(r[8] ? 'Go to' : r[6] ? 'Joining' : 'Join', () => { if (netNamed()) joinFriend(f); }, r[6]); bt(f.sure ? 'Tap to remove' : 'Remove', () => { if (f.sure) return endFriend(f); f.sure = true; netUi(); setTimeout(() => { f.sure = false; netUi(); }, 3500); }, false, true); } return li; }));
+}
+$('nTabs').children[0].onclick = () => { fr.tab = 'friends'; netUi(); }; $('nTabs').children[1].onclick = () => { fr.tab = 'room'; netUi(); };
+$('fAdd').onclick = () => { if (netNamed()) askCode($('fCodeI').value).then(() => { if (fr.look) $('fCodeI').value = ''; }); }; $('fCodeI').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('fAdd').click(); } };
+$('fOpen').children[0].onclick = () => { fr.open = true; store.set('open', 1); netUi(); }; $('fOpen').children[1].onclick = () => { fr.open = false; store.set('open', 0); netUi(); };
+$('fShare').onclick = () => { if (netNamed()) shareLink($('fShare'), 'f' + fr.me.code, `Be my friend in Dune Riders. My friend code: ${showCode(fr.me.code)}`, 'Send'); };
+$('nName').onchange = () => { if (cleanName($('nName').value)) netNamed(); };
+if (store.get('fme', null)) setTimeout(frStart, NCFG.soon ?? 2500);
+
+// ---- the donate button. It only shows once there is a real page to donate on
+const DONATE = window.__donate || '';
+if (/^https:\/\//.test(DONATE)) { $('mDon').hidden = false; $('dGo').href = DONATE; } $('mDon').onclick = () => { S.dlgFrom = null; openDlg('donate'); }; $('dX').onclick = closeDlg;
 
 // ---------- Controls ----------
 const keys = new Set(), touch = { x: 0, y: 0, gas: 0, brk: 0, trick: 0, nos: 0, id: null };
@@ -6855,7 +7020,7 @@ const SETS = { sGfx: [() => Object.entries(GFX), () => S.gfx, k => { setGfx(k); 
 function segs() { for (const id in SETS) { const [list, get] = SETS[id], e = $(id); if (!e.children.length) { e.innerHTML = list().map(([k, n]) => `<button type="button" data-k="${k}">${n}</button>`).join(''); e.onclick = v => { const b = v.target.closest('button'); if (b) { SETS[id][2](b.dataset.k); ui(); } }; } for (const b of e.children) b.setAttribute('aria-pressed', b.dataset.k === get()); } $('sTimeR').hidden = $('sHelpR').hidden = S.mode !== 'menu'; }
 function openSettings() { if (baking) return; const p = S.mode === 'play' && S.paused && !S.dlg; openDlg('settings'); S.dlgFrom = p ? 'pause' : null; }
 function ui() {
-  const s = SPECS[S.vi]; document.body.dataset.mode = S.mode; document.body.dataset.run = S.run; document.body.classList.toggle('touch', TOUCH); document.body.classList.toggle('notrick', s.kind === 'buggy'); $('pause').hidden = !(S.paused && !S.map && !S.dlg && S.mode === 'play'); for (const d of ['talk', 'list', 'welcome', 'race', 'settings', 'net']) { const e = $(d), was = e.hidden; e.hidden = S.dlg !== d; if (was && !e.hidden && !TOUCH) e.querySelector('.go')?.focus({ preventScroll: true }); } $('help').textContent = PAD.on ? 'RT gas, LT brake, A trick, B boost, Menu pause' : TRK.on ? 'W/S gas and brake, A/D steer, E trick, F whip, Q boost, R reset, C camera' : 'W/S gas and brake, A/D steer, Space lean back, Shift lean forward, E trick, F whip, Q boost, M teleport'; $('trk2').hidden = S.run !== 'race'; $('overL').hidden = S.run !== 'race'; for (const i of ['pGames', 'pQuests']) $(i).hidden = S.run === 'race'; document.body.classList.toggle('veil', !!S.dlg || S.mode === 'play' && (!!S.over || S.paused && !S.map)); $('skip').hidden = !(S.mode === 'play' && S.run === 'tutorial'); $('free2').hidden = S.run === 'race'; segs(); netUi(); $('overM').style.setProperty('--m', S.run === 'game' || S.run === 'race' ? MEDC[S.overM || 0] : 'transparent'); $('overM').hidden = !((S.run === 'game' || S.run === 'race') && S.overM); $('gatesL').hidden = S.run !== 'rally'; $('mTut').textContent = 'Tutorial'; $('map').hidden = !S.map; $('cname').textContent = CHARS[S.ci].n; { const c = CHARS[S.ci], ok = unlocked(c); $('cname').textContent = c.n + (ok ? '' : ' (locked)'); $('cblurb').textContent = ok ? c.b : c.hint; } $('over').hidden = !(S.over && S.mode === 'play' && !S.dlg); $('vname').textContent = s.name; $('vblurb').textContent = s.blurb; [...$('stats').children].forEach((e, i) => e.querySelector('i').style.width = s.stats[i] * 100 + '%');
+  const s = SPECS[S.vi]; document.body.dataset.mode = S.mode; document.body.dataset.run = S.run; document.body.classList.toggle('touch', TOUCH); document.body.classList.toggle('notrick', s.kind === 'buggy'); $('pause').hidden = !(S.paused && !S.map && !S.dlg && S.mode === 'play'); for (const d of ['talk', 'list', 'welcome', 'race', 'settings', 'net', 'donate']) { const e = $(d), was = e.hidden; e.hidden = S.dlg !== d; if (was && !e.hidden && !TOUCH) e.querySelector('.go')?.focus({ preventScroll: true }); } $('help').textContent = PAD.on ? 'RT gas, LT brake, A trick, B boost, Menu pause' : TRK.on ? 'W/S gas and brake, A/D steer, E trick, F whip, Q boost, R reset, C camera' : 'W/S gas and brake, A/D steer, Space lean back, Shift lean forward, E trick, F whip, Q boost, M teleport'; $('trk2').hidden = S.run !== 'race'; $('overL').hidden = S.run !== 'race'; for (const i of ['pGames', 'pQuests']) $(i).hidden = S.run === 'race'; document.body.classList.toggle('veil', !!S.dlg || S.mode === 'play' && (!!S.over || S.paused && !S.map)); $('skip').hidden = !(S.mode === 'play' && S.run === 'tutorial'); $('free2').hidden = S.run === 'race'; segs(); netUi(); $('overM').style.setProperty('--m', S.run === 'game' || S.run === 'race' ? MEDC[S.overM || 0] : 'transparent'); $('overM').hidden = !((S.run === 'game' || S.run === 'race') && S.overM); $('gatesL').hidden = S.run !== 'rally'; $('mTut').textContent = 'Tutorial'; $('map').hidden = !S.map; $('cname').textContent = CHARS[S.ci].n; { const c = CHARS[S.ci], ok = unlocked(c); $('cname').textContent = c.n + (ok ? '' : ' (locked)'); $('cblurb').textContent = ok ? c.b : c.hint; } $('over').hidden = !(S.over && S.mode === 'play' && !S.dlg); $('vname').textContent = s.name; $('vblurb').textContent = s.blurb; [...$('stats').children].forEach((e, i) => e.querySelector('i').style.width = s.stats[i] * 100 + '%');
   document.querySelectorAll('#cols button').forEach((b, i) => b.setAttribute('aria-pressed', i === S.li)); document.querySelectorAll('#times button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === S.time)); document.querySelectorAll('#dots i').forEach((e, i) => e.classList.toggle('on', i === S.vi)); const b = S.best; $('best').textContent = b.rally || b.free || S.found.length > 1 ? `Found ${S.found.length} of 14 places. Best: ${(b.free || 0).toLocaleString()} free ride, ${(b.rally || 0).toLocaleString()} checkpoint run` : ''; 
 }
 Snd.on = store.get('snd', true); S.cam = clamp(store.get('cam', 0) | 0, 0, 2); S.whV = clamp(store.get('whv', 1) | 0, 0, 2); if ($('sFullR') && !document.documentElement.requestFullscreen) $('sFullR').hidden = true;
@@ -6870,7 +7035,7 @@ bar(.05, 'Shaping the dunes'); await pause0(); await bakeHeights(p => bar(.05 + 
 function pause0() { return new Promise(r => setTimeout(r, 20)); }
 try { await Promise.race([document.fonts.load('900 40px "Saira Condensed"'), new Promise(r => setTimeout(r, 1500))]); } catch {}
 setPal('desert'); buildMaps(); terrain = makeTerrain(Q, tracks, ANISO); scene.add(terrain); bar(.9, 'Building the landmarks'); await pause0(); world = buildLandmarks(Q); scene.add(world.root); bakeMini(); scatter = makeScatter(Q); world.root.add(scatter.grp); lightScene(); setLivery(LIVERIES[S.li]); spot = findSpot(); setVehicle(S.vi); setChar(S.ci); spawn(); gates = [makeGate(), makeGate()]; gates.forEach(g => { g.visible = false; }); scene.add(...gates); buildAdventure(); setGfx(S.gfx); ui(); bar(.95, 'Starting up'); await pause0();
-frame(1 / 60); warmUp(); frame(1 / 60); bar(1); $('load').classList.add('gone'); setTimeout(() => $('load')?.remove(), 700); if (net.invite) { $('nCodeI').value = net.invite; openNet(); } addEventListener('click', e => { if (e.target.closest?.('button')) { if (!Snd.ctx) Snd.start(); Snd.click(e.target.closest('.go')); } }, true); window.__dunes = { Snd, unlock, UL, net, joinRoom, leaveRoom, netRace, openNet, goTo, raceBusy, bakeOnly, race, RS, startRace, openRace, toTrack, toDesert, trackPos, finish, follow, TRK, TRACKS, TRICKS, adv, GAMES, QUESTS, QS, LESSON, startGame, startLesson, acceptQuest, openTalk, openList, goQuest, interact, curStep, goal, lmOf,  world, terrain, OUTPOSTS, PROPS, post, dust, S, frame, inp, keys, get veh() { return veh; }, rider, startRun, setVehicle, crash, renderer, camera, THREE, stop() { live = false; }, resize, setPR(x) { pr = prMax = x; resize(); }, setGfx, setTier, tickOnce: (dt, f, dr) => turn(dt, f, dr), pace, tier: () => tier, pr: () => pr, ground, ui, scene, gates: () => gates, PLACES, LMS, W2, trailAt, trailNear, TRAIL_M, wrapD, near, openMap, travel, worm, gateS, SOLIDS, surf, loopRail, respawn, setChar, CHARS, SPECS, toMenu, waterLevel, scatter: () => scatter, touchKeys: keys };
+frame(1 / 60); warmUp(); frame(1 / 60); bar(1); $('load').classList.add('gone'); setTimeout(() => $('load')?.remove(), 700); if (net.invite) { $('nCodeI').value = net.invite; openNet(); } else if (fr.invite) openNet(); addEventListener('click', e => { if (e.target.closest?.('button')) { if (!Snd.ctx) Snd.start(); Snd.click(e.target.closest('.go')); } }, true); window.__dunes = { Snd, fr, askCode, askFriend, sayYes, joinFriend, endFriend, isOn, frStart, unlock, UL, net, joinRoom, leaveRoom, netRace, openNet, goTo, raceBusy, bakeOnly, race, RS, startRace, openRace, toTrack, toDesert, trackPos, finish, follow, TRK, TRACKS, TRICKS, adv, GAMES, QUESTS, QS, LESSON, startGame, startLesson, acceptQuest, openTalk, openList, goQuest, interact, curStep, goal, lmOf,  world, terrain, OUTPOSTS, PROPS, post, dust, S, frame, inp, keys, get veh() { return veh; }, rider, startRun, setVehicle, crash, renderer, camera, THREE, stop() { live = false; }, resize, setPR(x) { pr = prMax = x; resize(); }, setGfx, setTier, tickOnce: (dt, f, dr) => turn(dt, f, dr), pace, tier: () => tier, pr: () => pr, ground, ui, scene, gates: () => gates, PLACES, LMS, W2, trailAt, trailNear, TRAIL_M, wrapD, near, openMap, travel, worm, gateS, SOLIDS, surf, loopRail, respawn, setChar, CHARS, SPECS, toMenu, waterLevel, scatter: () => scatter, touchKeys: keys };
 if (!window.__noLoop) { live = true; requestAnimationFrame(t => { last = t; loop(t); }); }
 
 async function bakeOnly(id) { const T = TRACKS.find(t => t.id === id); mats.fill(0); mats2.fill(0); setWorld(TW); const t0 = performance.now(); await bakeTrack(T, () => {}); const t1 = performance.now(), c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'), im = g.createImageData(N, N); let lo = 1e9, hi = -1e9; for (const h of H) { lo = Math.min(lo, h); hi = Math.max(hi, h); } for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const k = ((N - 1 - j) * N + (N - 1 - i)), l = .6 + NX[k] * .8 - NZ[k] * .6, h = (H[k] - lo) / (hi - lo), o = (j * N + i) * 4, t = mats[k * 4 + 3] / 255; im.data[o] = 255 * l * lerp(.4 + .5 * h, .9, t); im.data[o + 1] = 255 * l * lerp(.4 + .4 * h, .6, t); im.data[o + 2] = 255 * l * lerp(.5 + .4 * h, .3, t); im.data[o + 3] = 255; } g.putImageData(im, 0, 0); g.font = '14px sans-serif'; g.fillStyle = '#fff'; for (let s = 0; s < T.n; s += 50) { const p = trackPos(T, s); g.fillText(s + '', (L - p.x) / TW, (L - p.z) / TW); } let gmax = 0; for (let i = 0; i < T.n; i++) gmax = Math.max(gmax, Math.abs(T.Y[(i + 1) % T.n] - T.Y[i])); let km = 0; for (const k of T.K) km = Math.max(km, Math.abs(k)); return { url: c.toDataURL('image/jpeg', .85), info: { len: T.n, alt: T.alt?.n, altSpan: T.alt && [T.alt.a, T.alt.b], ms: t1 - t0, lo, hi, gmax, minR: 1 / km, jumps: T.jumps.map(j => j.k + '@' + j.s + '+' + Math.round(j.len)).join(' '), br: T.br, loop: T.loopS } }; }
