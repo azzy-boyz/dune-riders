@@ -277,7 +277,7 @@ dl.th,.touch dl.kb{display:none}.touch dl.th{display:grid}
   <p id="chNote" role="status"></p><div id="chQ"></div><div id="chAll"></div><div id="chWho"></div></div></section>
 <div id="hunt"></div><section id="appDlg" class="dlg" hidden><div><h2>Get the app</h2><ol id="appHow"></ol><p>It gets its own icon, works with no internet and updates by itself.</p><div class="row"><button type="button" class="go" id="appX">Got it</button></div></div></section>
 <div id="fade"></div>
-<script>const APP_VERSION="2.8.2";
+<script>const APP_VERSION="2.8.3";
 // Only in the installable version: the "Get the app" button and automatic updates
 (() => {
   const $ = id => document.getElementById(id), nav = navigator, mm = q => matchMedia(q).matches;
@@ -4752,7 +4752,7 @@ function makeTerrain(q, tracks, aniso) {
     #include <shadowmap_pars_fragment>
     #include <shadowmask_pars_fragment>
     ` + SKY_GLSL + HASH_GLSL + LMSH_GLSL + /* glsl */`
-    varying vec3 vW; uniform float uTex,uDet; uniform vec4 uRmp,uMnd; uniform vec3 uPs1,uPs2,uPtr,uPi1,uPi2,uPr1,uPr2,uPr3,uPr4,uPdr; uniform sampler2D uMap,uRip,uTrk,uMt,uMt2;
+    varying vec3 vW; uniform float uTex,uDet,uNgt; uniform vec4 uRmp,uMnd; uniform vec3 uPs1,uPs2,uPtr,uPi1,uPi2,uPr1,uPr2,uPr3,uPr4,uPdr; uniform sampler2D uMap,uRip,uTrk,uMt,uMt2;
     vec2 vor(vec2 p){ vec2 i=floor(p),f=p-i; float a=9.,b=9.; for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){ vec2 g=vec2(x,y),q=g+vec2(h21(i+g),h21(i+g+37.))*.8+.1-f; float d=dot(q,q); if(d<a){b=a;a=d;}else if(d<b)b=d; } return sqrt(vec2(a,b)); } uniform vec2 uTrkC; uniform float uTrkS,uTrkPx;
     vec4 bic(vec2 p){ // smooth lookup from four bilinear taps
       p=p/TEXL-0.; vec2 i=floor(p),f=p-i; vec2 a=1.-f;
@@ -4848,10 +4848,11 @@ function makeTerrain(q, tracks, aniso) {
           float lp=smoothstep(uRmp.z-5.,uRmp.z-5.+ab,q.y); c=mix(c,mix(vec3(.75,.03,.02),vec3(.88),step(.5,fract(q.x/4.+.25))),lp); alb=mix(alb,c*wear,.88); }
         float d=q.y-uRmp.z; if(d>60.&&d<405.&&ax<19.5){ float e=mod(d+12.5,25.)-12.5; float m=RB(e,.45); vec3 c=mix(vec3(.88),vec3(.80,.05,.03),step(abs(mod(d+50.,100.)-50.),12.)); alb=mix(alb,c*wear,m*.85); alb=mix(alb,vec3(.86)*wear,RP(ax-19.,.25)*.8); } }
       alb*=1.-trk*.20+ridge*.05;
+      alb=mix(alb,max(alb,uPs1*.92),.85*uNgt*mt.a); // by night a dark dirt road beside the headlight reads as a black edge
       // light
-      float sh=m.z*getShadowMask()*lmShadow(vW);
+      float sh=mix(m.z*lmShadow(vW),1.,.92*uNgt)*mix(getShadowMask(),1.,.80*uNgt); // by night only the riders cast a shadow: big black patches next to a headlight look like an outline
       float ndl=dot(nn,uSun),ndv=max(dot(nn,V),0.02),geo=smoothstep(-.05,.12,dot(n,uSun));
-      float lit=max(ndl*.93+.07,0.)*geo;
+      float lit=mix(max(ndl*.93+.07,0.)*geo,.26,.62*uNgt);
       float s=dot(V,uSun)-ndl*ndv; lit*=1.+.35*max(s,0.)/max(max(ndl,ndv),.2)*.5; // rough-surface retroreflection
       vec3 sky=mix(uHor*.42,uAmb,.5+.5*nn.y);
       vec3 bounce=uPs1*uSunCol*max(uSun.y,.1)*.11*(1.2-nn.y);
