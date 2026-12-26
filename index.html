@@ -5,7 +5,7 @@
 <title>Dune riders</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dune Riders"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#b98a63">
-<style>#topR{display:flex;gap:6px}#updApp:not([hidden])+#getApp{display:none}#topR #getApp{background:var(--bone);color:#24140a;font-weight:700;text-shadow:none}#topR #updApp{background:var(--red);color:#fff;font-weight:700}#appVer{font-size:12px;opacity:.75;align-self:center;white-space:nowrap}#appDlg{background:rgba(30,15,6,.9)}#appHow{text-align:left;margin:14px auto 0;width:max-content;max-width:100%;padding-left:24px;line-height:1.7}</style>
+<style>#topR{display:flex;gap:6px}#updApp:not([hidden])+#getApp{display:none}#topR #getApp{background:var(--bone);color:#24140a;font-weight:700;text-shadow:none}#topR #updApp{background:var(--red);color:#fff;font-weight:700}#appN{margin:8px 0 auto;align-self:flex-start;width:max-content;padding:5px 12px;border-radius:99px;background:rgba(25,12,4,.55);font-size:15px;font-weight:600}#appN[hidden]{display:none}#appN::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#ffc21f}@media(max-height:480px){#appN{margin-top:2px;font-size:13px;padding:3px 10px}}#appVer{font-size:12px;opacity:.75;align-self:center;white-space:nowrap}#appDlg{background:rgba(30,15,6,.9)}#appHow{text-align:left;margin:14px auto 0;width:max-content;max-width:100%;padding-left:24px;line-height:1.7}</style>
 <meta name="claude:search" content="A 3D off-road riding game set in a big open desert with 14 places to find, among them a volcano, a canyon jump, a giant sandworm, pyramids, a stranded ship and a stunt park. Pick from 22 vehicles, among them bikes, quads, buggies, trucks and a hovering golden scarab, and nine riders, one of them hidden, then teleport to any place, explore, take quests from the people you meet, win medals in six mini games such as desert bowling, a drag race and a ring rush, or race the loop trail against the clock. Six separate race tracks, among them a night supercross stadium, a red canyon, a snowy mountain, a lava field, islands with huge jumps and The Big Drop, a mountain-high ramp, have laps, bot racers, bot skill and an optional time limit. The bikes do 13 tricks plus 180 whips, turndowns, scrubs and flips. A tutorial teaches the controls. Plays with keyboard, touch or gamepad. Also described as a dirt bike game, motocross game, supercross racing game or dune buggy simulator.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>@font-face {
@@ -158,6 +158,7 @@ dl.th,.touch dl.kb{display:none}.touch dl.th{display:grid}
 <canvas id="c"></canvas>
 <section id="menu" class="shade">
   <div id="top"><h1>Dune riders</h1><span id="topR"><button type="button" id="updApp" hidden>Update ready</button><button type="button" id="getApp" hidden>Get the app</button><button type="button" id="mDon" hidden><i>♥</i> Donate to the game creator</button><button type="button" id="mSet">Settings</button></span></div>
+  <p id="appN" hidden></p>
   <div id="low">
     <div id="pick"><button type="button" id="prev">Previous vehicle</button><div><h2 id="vname"></h2><span id="dots"></span><button type="button" id="vall">All 22 vehicles</button></div><button type="button" id="next">Next vehicle</button></div>
     <p id="vblurb"></p>
@@ -238,7 +239,7 @@ dl.th,.touch dl.kb{display:none}.touch dl.th{display:grid}
 <section id="over" class="dlg" hidden><div><i class="medal" id="overM" hidden></i><h2 id="overT"></h2><p id="overS"></p><ol id="overL" hidden></ol><div class="row"><button type="button" class="go" id="again">Ride again</button><button type="button" id="trk2">Track settings</button><button type="button" id="free2">Keep riding</button><button type="button" id="quit2">Garage</button></div></div></section>
 <section id="appDlg" class="dlg" hidden><div><h2>Get the app</h2><ol id="appHow"></ol><p>It gets its own icon, works with no internet and updates by itself.</p><div class="row"><button type="button" class="go" id="appX">Got it</button></div></div></section>
 <div id="fade"></div>
-<script>const APP_VERSION="2.3";
+<script>const APP_VERSION="2.4";
 // Only in the installable version: the "Get the app" button and automatic updates
 (() => {
   const $ = id => document.getElementById(id), nav = navigator, mm = q => matchMedia(q).matches;
@@ -252,6 +253,18 @@ dl.th,.touch dl.kb{display:none}.touch dl.th{display:grid}
     : android ? ['Open this page in Chrome', 'Tap the three dots in the corner', 'Tap Add to Home screen, then Install'] : macSafari ? ['Open the File menu at the top of the screen', 'Pick Add to Dock, then Add'] : ['Open this page in Chrome or Edge', 'Click the install icon at the right end of the address bar', 'Click Install'];
   get.onclick = async () => { if (ask) { const e = ask; ask = null; e.prompt(); const r = await e.userChoice; if (r.outcome === 'accepted') get.hidden = true; return; } how.replaceChildren(...steps.map(t => Object.assign(document.createElement('li'), { textContent: t }))); dlg.hidden = false; $('appX').focus(); };
   $('appX').onclick = () => { dlg.hidden = true; get.focus(); };
+  // How many devices have the app. The first time an installed copy opens it downloads one tiny file from the game's GitHub page, once ever, and GitHub's own
+  // download number for that file is the count. Nothing about the player is sent. If GitHub can't be reached the line just stays hidden (or shows the last number seen)
+  const N = window.__count || { api: 'https://api.github.com/repos/azzy-boyz/dune-riders/releases/tags/app-count', file: 'installed.txt', on: location.hostname === 'azzy-boyz.github.io' }, line = $('appN');
+  const mem = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
+  const show = n => { if (n > 0 && !inApp()) { line.textContent = n === 1 ? '1 person has downloaded the app' : n.toLocaleString() + ' people have downloaded the app'; line.hidden = false; } };
+  const count = async () => {
+    const need = (nav.standalone === true || mm('(display-mode: standalone)')) && !mem('dunes.counted'), [old, at] = (mem('dunes.apps') || '0,0').split(',').map(Number); if (old) show(old);
+    if (!N.on || nav.onLine === false || !need && (inApp() || Date.now() - at < 300000)) return;
+    try { const r = await fetch(N.api, { signal: AbortSignal.timeout?.(8000) }); if (!r.ok) return; const f = (await r.json()).assets?.find(a => a.name === N.file); if (!f) return;
+      mem('dunes.apps', f.download_count + ',' + Date.now()); show(f.download_count);
+      if (need) { await fetch(f.browser_download_url, { mode: 'no-cors', cache: 'no-store' }); mem('dunes.counted', '1'); } } catch {} };
+  count(); addEventListener('online', count);
   for (const t of ['pointerdown', 'keydown']) addEventListener(t, () => { used = true; }, { capture: true });
   if (!('serviceWorker' in nav) || !location.protocol.startsWith('http')) return;
   let had = !!nav.serviceWorker.controller, reg = null, last = 0;
