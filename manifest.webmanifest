@@ -11,6 +11,12 @@
  "categories": [
   "games"
  ],
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://azzy-boyz.github.io/dune-riders/manifest.webmanifest"
+  }
+ ],
  "icons": [
   {
    "src": "icon-192.png",
