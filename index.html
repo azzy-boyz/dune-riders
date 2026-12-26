@@ -277,7 +277,7 @@ dl.th,.touch dl.kb{display:none}.touch dl.th{display:grid}
   <p id="chNote" role="status"></p><div id="chQ"></div><div id="chAll"></div><div id="chWho"></div></div></section>
 <div id="hunt"></div><section id="appDlg" class="dlg" hidden><div><h2>Get the app</h2><ol id="appHow"></ol><p>It gets its own icon, works with no internet and updates by itself.</p><div class="row"><button type="button" class="go" id="appX">Got it</button></div></div></section>
 <div id="fade"></div>
-<script>const APP_VERSION="2.8.3";
+<script>const APP_VERSION="2.9";
 // Only in the installable version: the "Get the app" button and automatic updates
 (() => {
   const $ = id => document.getElementById(id), nav = navigator, mm = q => matchMedia(q).matches;
@@ -6558,21 +6558,25 @@ Snd.build = () => {
 // An engine is recorded at five speeds, on and off the gas. The exhaust pipe and the crankcase keep their own notes whatever the revs, which is what makes it sound like a machine and not a tape played faster
 const BANDS = [0, .22, .46, .72, 1], fireHz = (v, r) => v.base * (.52 + r * 2.25);
 Snd.bank = v => {
-  const key = [v.base, v.cyl, v.tone, v.elec].join(); if (Snd.lib.has(key)) return Snd.lib.get(key); const c = Snd.ctx, sr = c.sampleRate, B = BANDS.map(b => { const f = fireHz(v, b), n = Math.max(12, Math.round(f * .62)), len = Math.round(sr * n / f); return { f: n * sr / len, on: 0, off: 0, n, len, b }; });
+  const key = [v.base, v.cyl, v.tone, v.elec].join(); if (Snd.lib.has(key)) return Snd.lib.get(key); const c = Snd.ctx, sr = c.sampleRate, B = BANDS.map(b => { const f = fireHz(v, b), n = Math.max(12, Math.round(f * (v.elec ? .62 : .95))), len = Math.round(sr * n / f); return { f: n * sr / len, on: 0, off: 0, n, len, b }; });
   for (const q of B) for (const [name, hard] of [['off', 0], ['on', 1]]) {
     const { len, n } = q, r = rng(11 + n), x = new Float32Array(len), per = len / n, buf = c.createBuffer(1, len, sr), d = buf.getChannelData(0);
     if (v.elec) for (let i = 0; i < len; i++) { const a = i / len * 6.28318 * n; d[i] = Math.sin(a * 6 + .3 * Math.sin(a)) * .42 + Math.sin(a * 12 + .4) * .2 + Math.sin(a * 19 + Math.sin(a * 2) * .6) * (.07 + hard * .2) + Math.sin(a * 31) * .07 * hard + (r() - .5) * (.08 + .08 * hard); }
-    else {
-      for (let i = 0; i < n; i++) for (let k = 0; k < v.cyl; k++) { // every firing is a little different
-        const st = (i + k / v.cyl + (v.cyl > 1 ? [0, .035, -.02, .03][k % 4] : 0)) * per, a = (.80 + r() * .4) * (v.cyl > 1 ? .55 + .2 * (k % 2) : 1), w = (hard ? .00075 : .0012) / v.tone * (1.2 - .4 * q.b), N_ = Math.round(sr * w * 9); let lp = 0;
-        for (let j = 0; j < N_; j++) { const t = j / sr / w, e = t * Math.exp(1 - t); lp += ((r() * 2 - 1) - lp) * .4; x[(Math.round(st) + j) % len] += a * (e * (1 + lp * (.35 + hard * .5)) - .32 * Math.max(0, t - 2) * Math.exp(2.4 - t) * .5); }
-        const tick = Math.round(st + per * .43); for (let j = 0; j < 60; j++) x[(tick + j) % len] += (r() - .5) * (.10 + .10 * q.b) * Math.exp(-j / 14); }
-      // pipe: an echo up and down the exhaust, going round the loop twice so the ends meet
-      const L_ = Math.round(sr / (118 * v.tone)), fb = hard ? .62 : .46, y = new Float32Array(len); let lp = 0; for (let p = 0; p < 3; p++) for (let i = 0; i < len; i++) { const z = y[(i - L_ + len * 2) % len]; lp += (z - lp) * .42; y[i] = x[i] - lp * fb; }
-      const bq = (f, Q, g) => { const w = 6.28318 * f / sr, al = Math.sin(w) / (2 * Q), a0 = 1 + al, b0 = al / a0, a1 = -2 * Math.cos(w) / a0, a2 = (1 - al) / a0; let x1 = 0, x2 = 0, y1 = 0, y2 = 0; for (let p = 0; p < 2; p++) for (let i = 0; i < len; i++) { const o = b0 * (y[i] - x2) - a1 * y1 - a2 * y2; x2 = x1; x1 = y[i]; y2 = y1; y1 = o; if (p) d[i] += o * g; } };
-      for (let i = 0; i < len; i++) d[i] = y[i] * .22; bq(86 * v.tone, 1.4, 1.5); bq(205 * v.tone, 2.2, 1.35); bq(430 * v.tone, 2.4, .8 + .5 * hard); bq(980 * v.tone, 2, .30 + hard * .75); bq(2350, 1.6, .10 + hard * .42);
+    else { // each firing: the valve cracks open, gas slams into the pipe, tears past the valve as a rush of noise and leaves a hollow behind it
+      const T_ = v.tone, one = v.cyl === 1, air = new Float32Array(len), ns = (a0, w0, j0, L0, out) => { let l1 = 0, l2 = 0; for (let j = 0; j < L0; j++) { const t = j / sr / w0, z = r() * 2 - 1; l1 += (z - l1) * .75; l2 += (z - l2) * .06; out[(j0 + j) % len] += a0 * (l1 - l2) * t * Math.exp(1 - t); } };
+      for (let i = 0; i < n; i++) for (let k = 0; k < v.cyl; k++) {
+        const weak = r() < (hard ? .03 : .13), st = Math.round((i + k / v.cyl + (one ? 0 : [0, .035, -.02, .03][k % 4]) + (r() - .5) * (hard ? .008 : .022)) * per + len) % len, a = (.84 + r() * .32) * (weak ? .45 : 1) * (one ? 1 : .55 + .2 * (k % 2)), w = (hard ? .00042 : .0009) / T_ * (1.25 - .45 * q.b), N_ = Math.min(len - 1, Math.round(sr * w * 14));
+        for (let j = 0; j < N_; j++) { const t = j / sr / w; x[(st + j) % len] += a * (t * Math.exp(1 - t) * (1 + .5 * Math.exp(-t * 4)) - .42 * Math.max(0, t - 2.2) * Math.exp(2.6 - t * .82) * .5); }
+        ns(a * (hard ? .40 : .20), Math.min(.0035, per / sr * .16), st, Math.min(len - 1, Math.round(per * .9)), x); // the rush
+        if (hard) ns(a * .55, per / sr * .13, (st + Math.round(per * .52)) % len, Math.min(len - 1, Math.round(per * .8)), air); // the air box sucking in between
+        for (const [f0, g0] of [[.17, .5], [.43, 1], [.71, .6]]) { const tick = Math.round(st + per * f0); for (let j = 0; j < 50; j++) x[(tick + j) % len] += (r() - .5) * g0 * (.07 + .09 * q.b) * Math.exp(-j / 9); } }
+      // the header and the silencer: two pipes, one inside the note of the other, both going round the loop until the ends meet
+      const pipe = (src, hz, fb, damp_, inv) => { const L_ = Math.max(2, Math.round(sr / hz)), y = new Float32Array(len); let z1 = 0; for (let p = 0; p < 3; p++) for (let i = 0; i < len; i++) { z1 += (y[(i - L_ + len * 3) % len] - z1) * damp_; y[i] = src[i] + inv * z1 * fb; } return y; };
+      const y1 = pipe(x, 236 * T_, hard ? .62 : .50, hard ? .60 : .40, -1), y = pipe(y1, 412 * T_, hard ? .20 : .16, .45, 1), g1 = hard ? 2.7 : 1.7; let pk = 1e-6; for (let i = 0; i < len; i++) pk = Math.max(pk, Math.abs(y[i])); const y0 = new Float32Array(len); for (let i = 0; i < len; i++) y0[i] = Math.tanh(y[i] / pk * g1 + .30) - .291; // too loud for the pipe: the tops flatten, and that is the bark
+      const bq = (src, f, Q, g) => { const w = 6.28318 * f / sr, al = Math.sin(w) / (2 * Q), a0 = 1 + al, b0 = al / a0, a1 = -2 * Math.cos(w) / a0, a2 = (1 - al) / a0; let u1 = 0, u2 = 0, v1 = 0, v2 = 0; for (let p = 0; p < 2; p++) for (let i = 0; i < len; i++) { const o = b0 * (src[i] - u2) - a1 * v1 - a2 * v2; u2 = u1; u1 = src[i]; v2 = v1; v1 = o; if (p) d[i] += o * g; } };
+      for (let i = 0; i < len; i++) d[i] = y0[i] * .55; bq(y0, 78 * T_, 1.0, 1.1 + 1.3 * hard); bq(y0, 175 * T_, 1.4, .9 + 1.1 * hard); bq(y0, 520 * T_, 1.0, .55 + .35 * hard); bq(y0, 1250 * T_, 1.2, .25 + 1.45 * hard); bq(y0, 2700, 1.2, .08 + hard * 1.15); if (hard) { bq(air, 430 * T_, 1.8, 1.5); bq(air, 900 * T_, 1.6, .7); }
     }
-    let m = 0, dc = 0; for (let i = 0; i < len; i++) dc += d[i] / len; for (let i = 0; i < len; i++) { d[i] -= dc; m = Math.max(m, Math.abs(d[i])); } let rms = 0; for (let i = 0; i < len; i++) { d[i] = Math.tanh(d[i] / m * (hard ? 2.6 : 1.5)); rms += d[i] * d[i]; } rms = Math.sqrt(rms / len); for (let i = 0; i < len; i++) d[i] *= .26 / rms; q[name] = buf;
+    let m = 0, dc = 0; for (let i = 0; i < len; i++) dc += d[i] / len; for (let i = 0; i < len; i++) { d[i] -= dc; m = Math.max(m, Math.abs(d[i])); } let rms = 0; for (let i = 0; i < len; i++) { d[i] = Math.tanh(d[i] / m * (v.elec ? (hard ? 2.6 : 1.5) : hard ? 2.2 : 1.6)); rms += d[i] * d[i]; } rms = Math.sqrt(rms / len); for (let i = 0; i < len; i++) d[i] *= .26 / rms; q[name] = buf;
   }
   Snd.lib.set(key, B); return B;
 };
@@ -6587,9 +6591,11 @@ Snd.stopEngine = () => { Snd.e?.stop(); Snd.e = null; for (const o of Snd.v) o.s
 const smooth = (p, v, t, k = .08) => p.setTargetAtTime(v, t, k);
 Snd.update = (rev, load, speed, ground, slip, cyl, o = {}) => {
   const e = Snd.e, c = Snd.ctx; if (!c) return; const t = c.currentTime; if (e) { // off the gas it crackles, a gear change cuts it for a moment, and flat out in the air it hits the limiter
-    const lim = !e.v.elec && !ground && load > .8 && rev > .93 ? .78 + .22 * Math.sign(Math.sin(t * 92)) : 1; e.set(rev, clamp(load, 0, 1), (.42 + load * .30 + rev * .08) * lim, t, .035); smooth(e.lp.frequency, 700 + rev * 2600 + load * 5200, t, .04);
-    if (!e.v.elec) { if (Snd.ld > .6 && load < .15 && rev > .42) Snd.popT = t + .05, Snd.popN = 2 + (Math.random() * 4 | 0); if (load > .4) Snd.popN = 0; if (Snd.popN > 0 && t > Snd.popT) { Snd.popN--; Snd.popT = t + .05 + Math.random() * .13; Snd.burst(.16 + Math.random() * .20, 'bandpass', 420 + Math.random() * 700, .055, 1.2); } }
-    if (o.gear && Snd.gr && o.gear !== Snd.gr && ground) { e.cut.gain.cancelScheduledValues(t); e.cut.gain.setTargetAtTime(.25, t, .008); e.cut.gain.setTargetAtTime(1, t + .055, .02); Snd.burst(.10, 'bandpass', 1500, .03, 3); } Snd.gr = o.gear; Snd.ld = load; }
+    const ice = !e.v.elec, top = ice && load > .8 && rev > (ground ? .985 : .93), lim = top ? (t * 13.5 % 1 < .42 ? .30 : 1) : 1; if (ice && load > .55 && (Snd.ld ?? 0) < .25) Snd.snap = t; const snap = ice ? Math.exp(-Math.max(0, t - (Snd.snap ?? -9)) * 7) : 0;
+    if (ice) { if (ground && load > .5) rev += Math.min(.10, slip * .010); rev += (Math.random() - .5) * .012 * (1.4 - rev) + (rev < .2 ? .012 * Math.sin(t * 9.1) + .008 * Math.sin(t * 23) : 0); } // it is never quite steady, least of all ticking over
+    e.set(rev, clamp(load, 0, 1), (ice ? .27 + load * .42 + rev * .13 + snap * .16 * load : .42 + load * .30 + rev * .08) * lim, t, top ? .008 : .03); smooth(e.lp.frequency, ice ? 1100 + rev * 2400 + load * 7800 + snap * 2500 : 700 + rev * 2600 + load * 5200, t, .035);
+    if (!e.v.elec) { if (Snd.ld > .6 && load < .15 && rev > .42) Snd.popT = t + .05, Snd.popN = 2 + (Math.random() * 4 | 0); if (load > .4) Snd.popN = 0; if (Snd.popN > 0 && t > Snd.popT) { Snd.popN--; Snd.popT = t + .05 + Math.random() * .13; const a = .18 + Math.random() * .26; Snd.burst(a, 'bandpass', 380 + Math.random() * 520, .07, .9, 220); Snd.burst(a * .6, 'highpass', 1800, .025, .5); if (a > .3) Snd.thud(a * .5, 74, .09); } }
+    if (o.gear && Snd.gr && o.gear !== Snd.gr && ground) { e.cut.gain.cancelScheduledValues(t); e.cut.gain.setTargetAtTime(e.v.elec ? .25 : .10, t, .006); e.cut.gain.setTargetAtTime(1, t + .07, .012); Snd.burst(.10, 'bandpass', 1500, .03, 3); if (!e.v.elec && o.gear > Snd.gr && load > .5) { Snd.burst(.30, 'bandpass', 520, .07, .8, 240); Snd.snap = t + .07; } } Snd.gr = o.gear; Snd.ld = load; }
   const w = o.air ? 1.35 : 1, sv = SANDV[Snd.sandK] ?? 1; smooth(Snd.wind.g.gain, Math.min(.32, speed * speed * .00022 * w) + Math.min(1.6, sv) * (Snd.storm || 0) * (.17 + .05 * Math.sin(t * 1.3)), t, .12); smooth(Snd.wind.b.frequency, 260 + speed * 24 + Math.sin(t * 1.7) * 60, t, .1); smooth(Snd.wind.b.Q, .45 + Math.min(1, speed / 60), t, .2);
   smooth(Snd.sand.g.gain, ground ? sv * Math.min(.07, speed * .0012 + slip * .002) : 0, t, .04); smooth(Snd.sand.b.frequency, 700 + speed * 32, t, .08); smooth(Snd.grit.g.gain, ground ? sv * Math.min(.026, slip * .0022 + speed * .0002) : 0, t, .03); smooth(Snd.slide.g.gain, ground ? sv * clamp((o.side || 0) - 1.6, 0, 7) * .014 : 0, t, .05); smooth(Snd.jet.g.gain, o.boost ? .20 : 0, t, .07); smooth(Snd.jet.b.frequency, o.boost ? 1500 : 700, t, .15); smooth(Snd.wet.gain, o.tunnel ? .75 : .11, t, .15);
   const cr = o.crowd || 0; Snd.cheerV = Math.max(0, (Snd.cheerV || 0) - .006); smooth(Snd.crowdA.g.gain, cr * (.05 + .02 * Math.sin(t * .9) + .24 * Snd.cheerV), t, .15); smooth(Snd.crowdB.g.gain, cr * (.022 + .012 * Math.sin(t * 2.3 + 1) + .20 * Snd.cheerV), t, .12);
