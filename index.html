@@ -6,7 +6,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dune Riders"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#b98a63">
 <style>#topR{display:flex;gap:6px}#updApp:not([hidden])+#getApp{display:none}#topR #getApp{background:var(--bone);color:#24140a;font-weight:700;text-shadow:none}#topR #updApp{background:var(--red);color:#fff;font-weight:700}#appN{margin:8px 0 auto;align-self:flex-start;width:max-content;padding:5px 12px;border-radius:99px;background:rgba(25,12,4,.55);font-size:15px;font-weight:600}#appN[hidden]{display:none}#appN::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#ffc21f}@media(max-height:480px){#appN{margin-top:2px;font-size:13px;padding:3px 10px}}#appVer{font-size:12px;opacity:.75;align-self:center;white-space:nowrap}#appDlg{background:rgba(30,15,6,.9)}#appWhat{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.2);font-size:14px;opacity:.9}#appWhat p{margin:4px 0}#appCr{display:inline-flex;align-items:center;text-decoration:none}#appCr[hidden]{display:none}#appHow:empty{display:none}#appHow{text-align:left;margin:14px auto 0;width:max-content;max-width:100%;padding-left:24px;line-height:1.7}</style>
-<meta name="claude:search" content="A 3D off-road riding game set in a big open desert with 14 places to find, among them a volcano, a canyon jump, a giant sandworm, pyramids, a stranded ship and a stunt park. Pick from 22 vehicles, among them bikes, quads, buggies, trucks and a hovering golden scarab, and nine riders, one of them hidden, then teleport to any place, explore, take quests from the people you meet, win medals in six mini games such as desert bowling, a drag race and a ring rush, or race the loop trail against the clock. A daily challenge with a streak, police chases and a freestyle contest with three judges. Seven separate race tracks, among them a night supercross stadium, a red canyon, a snowy mountain, a lava field, islands with huge jumps and The Big Drop, a mountain-high ramp, have laps, bot racers, bot skill and an optional time limit. The bikes do 13 tricks plus 180 whips, turndowns, scrubs and flips. A tutorial teaches the controls. Plays with keyboard, touch or gamepad. Also described as a dirt bike game, motocross game, supercross racing game or dune buggy simulator.">
+<meta name="claude:search" content="A 3D off-road riding game set in a big open desert with 14 places to find, among them a volcano, a canyon jump, a giant sandworm, pyramids, a stranded ship and a stunt park. Pick from 22 vehicles, among them bikes, quads, buggies, trucks and a hovering golden scarab, and nine riders, one of them hidden, then teleport to any place, explore, take quests from the people you meet, win medals in six mini games such as desert bowling, a drag race and a ring rush, or race the loop trail against the clock. A daily challenge with a streak and a freestyle contest with three judges. Seven separate race tracks, among them a night supercross stadium, a red canyon, a snowy mountain, a lava field, islands with huge jumps and The Big Drop, a mountain-high ramp, have laps, bot racers, bot skill and an optional time limit. The bikes do 13 tricks plus 180 whips, turndowns, scrubs and flips. A tutorial teaches the controls. Plays with keyboard, touch or gamepad. Also described as a dirt bike game, motocross game, supercross racing game or dune buggy simulator.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>@font-face {
   font-family: 'Saira';
@@ -228,7 +228,7 @@ dl.th,.touch dl.kb{display:none}.touch dl.th{display:grid}
   <div class="set"><b>Camera</b><span class="seg" id="sCam"></span></div>
   <div class="set"><b>Whip speed</b><span class="seg" id="sWh"></span></div>
   <div class="set"><b>Free whipping</b><span class="seg" id="sWhF"></span><small id="whfH">Swing as far as you like. You straighten the bike yourself.</small></div>
-  <div class="set"><b>Police</b><span class="seg" id="sCop"></span><small>Ride wild near Base Camp or the Stunt Park and they come after you.</small></div>
+  <div class="set" hidden><b>Police</b><span class="seg" id="sCop"></span><small>Ride wild near Base Camp or the Stunt Park and they come after you.</small></div>
   <div class="set"><b>Weather</b><span class="seg" id="sWx"></span></div>
   <div class="set" id="sTimeR"><b>Time</b><span class="seg" id="times"></span></div>
   <div class="set" id="sFullR"><b>Screen</b><span class="seg"><button type="button" class="full">Full screen</button></span></div>
@@ -282,7 +282,7 @@ dl.th,.touch dl.kb{display:none}.touch dl.th{display:grid}
   <p id="chNote" role="status"></p><div id="chQ"></div><div id="chAll"></div><div id="chWho"></div></div></section>
 <div id="hunt"></div><div id="cop"></div><section id="appDlg" class="dlg" hidden><div><h2>Get the app</h2><p id="appMsg" aria-live="polite"></p><ol id="appHow"></ol><div class="row"><button type="button" class="go" id="appGo" hidden>Install</button><a class="go" id="appCr" hidden>Open in Chrome</a><button type="button" id="appX">Close</button></div><div id="appWhat"><p><b>What you’re installing</b></p><p>It’s this same game page, saved on your device with its own icon. It’s free, works with no internet and updates by itself.</p><p>It doesn’t ask for your contacts, photos, messages or location. You can remove it like any other app.</p><p>Your phone may check it while it installs. Phones do that with new apps, so let it finish.</p></div></div></section>
 <div id="fade"></div>
-<script>const APP_VERSION="3.5";
+<script>const APP_VERSION="3.6";
 // Only in the installable version: the "Get the app" button and automatic updates
 (() => {
   const $ = id => document.getElementById(id), nav = navigator, mm = q => matchMedia(q).matches;
@@ -8075,11 +8075,12 @@ function bldBack() { const from = S.dlgFrom; openRace(); if (from) S.dlgFrom = f
 $('bBack').onclick = () => { bldSave(); bldBack(); }; $('bRide').onclick = () => { bldSave(); const id = BLD.id; if (!id) return; if (net.on) netRace(id); else startRace(id); }; $('rBuild').onclick = () => openBuild(); $('rEdit').onclick = () => openBuild(RS.t);
 addEventListener('resize', () => bldDraw()); addEventListener('keydown', e => { if (S.dlg === 'build' && (e.code === 'Delete' || e.code === 'Backspace') && e.target.tagName !== 'INPUT' && BLD.sel >= 0) { e.preventDefault(); bldRemove(); } });
 
+const COPS_IN = false; // the police are out of the game for now: true puts back the chases, the mini game and the setting (and swap the two challenges in 08o-daily.js back)
 // ---------- Police chases ----------
 // Ride wild near Base Camp or the Stunt Park and the police come. The longer you stay away from them, the more of them there are.
 // The police only exist on your own device. All of them share one set of shapes, so one more costs very little.
-const PC = { on: false, set: store.get('cops', true) !== false, cops: [], all: [], proto: {}, root: new THREE.Group(), heat: 0, t: 0, star: 0, bust: 0, lost: 0, end: 0, rest: 6, down: 0, best: store.get('copBest', 0), px: 0, pz: 0, n: 0, near: 999, heli: null, wash: null, snd: null };
-adv.root.add(PC.root); GAMES.push({ id: 'cops', n: 'Police chase', where: 'Base Camp', d: 'The police are right behind you, and more keep coming. Stay on the run as long as you can. Never let them stop you.', med: [45, 90, 150], unit: 's', at() { const p = placeOf('camp'), [x, z] = openSpot(p.sx, p.sz, 26, 4); return [x, z, 1.2]; } });
+const PC = { on: false, set: COPS_IN && store.get('cops', true) !== false, cops: [], all: [], proto: {}, root: new THREE.Group(), heat: 0, t: 0, star: 0, bust: 0, lost: 0, end: 0, rest: 6, down: 0, best: store.get('copBest', 0), px: 0, pz: 0, n: 0, near: 999, heli: null, wash: null, snd: null };
+adv.root.add(PC.root); if (COPS_IN) GAMES.push({ id: 'cops', n: 'Police chase', where: 'Base Camp', d: 'The police are right behind you, and more keep coming. Stay on the run as long as you can. Never let them stop you.', med: [45, 90, 150], unit: 's', at() { const p = placeOf('camp'), [x, z] = openSpot(p.sx, p.sz, 26, 4); return [x, z, 1.2]; } });
 GTXT.cops = () => stars();
 const inCops = () => S.run === 'game' && adv.g?.d.id === 'cops' ? adv.g : null, stars = () => '★'.repeat(PC.star) + '☆'.repeat(5 - PC.star);
 const STAR = [0, 20, 45, 80, 125], COPN = TOUCH ? [1, 2, 2, 3, 3] : [1, 2, 3, 4, 5], COPV = [30, 33, 37, 42, 48];
@@ -8264,7 +8265,7 @@ const DAILY = [
   { k: 'wheel', n: 20, t: 'Wheelie for 20 seconds in total', u: 's', h: () => K('Hold Space on the ground', 'Pull the stick down on the ground') + '. Only wheelies longer than a second count.' },
   { k: 'race', id: 'peak', n: 1, t: 'Finish in the top three at Frostbite Peak', h: () => 'Race against at least three bots.' },
   { k: 'one', n: 1500, t: 'Score 1,500 points in one jump', u: 'points', h: () => 'Put a flip and a trick together.' },
-  { k: 'cop', n: 1, t: 'Get away from the police', h: () => 'Ride wild near Base Camp until they come, then lose them.' },
+  { k: 'jump', n: 2, t: 'Stay in the air for 2 seconds in one jump', u: 's', h: () => 'The Giants and the big ramps at the Stunt Park are good places.' },
   { k: 'name', m: /Front flip/, n: 2, t: 'Land two front flips', h: () => K('Hold Shift in the air to lean forward', 'Push the stick up in the air') + '.' },
   { k: 'air', n: 40, t: 'Spend 40 seconds in the air', u: 's', h: () => 'Every jump longer than half a second counts.' },
   { k: 'game', id: 'fmx', n: 1, t: 'Win a medal in the Freestyle contest', h: () => 'Do a different trick on every jump.' },
@@ -8279,7 +8280,7 @@ const DAILY = [
   { k: 'name', m: /^Scrub/, n: 4, t: 'Scrub four jumps', h: () => K('Hold Shift and steer going up a jump', 'Push the stick up and to a side going up a jump') + '.' },
   { k: 'race', id: 'lava', n: 1, t: 'Finish in the top three at Lava Leap', h: () => 'Race against at least three bots.' },
   { k: 'name', m: /Cliffhanger|Lazy boy|Tail whip/, n: 2, t: 'Land two tricks while leaning back', h: () => K('Hold E and Space in the air', 'Hold Trick with the stick pulled down') + '. Lazy boy, Cliffhanger and Tail whip all count.' },
-  { k: 'game', id: 'cops', n: 1, t: 'Win a medal in Police chase', h: () => 'Never slow down next to them.' },
+  { k: 'game', id: 'jam', n: 1, t: 'Win a medal in Trick jam', h: () => 'Fill the whole 75 seconds with tricks.' },
 ];
 const dayNow = () => window.__day ?? Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
 const dayMix = b => { const r = rng(b * 977 + 13), a = DAILY.map((_, i) => i); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -8293,7 +8294,7 @@ const dayWord = n => n === 1 ? '1 day' : n + ' days';
 const flipsIn = n => /^Double/.test(n) ? 2 : /^Triple/.test(n) ? 3 : +(n.match(/^(\d+)×/)?.[1] || 1);
 function dayDo(what, x) { // called from every place where something worth counting happens
   if (S.run === 'tutorial' || dayDone()) return; const c = dayToday(); let add = 0, top = false;
-  if (what === 'land') { const l = x.names.filter(n => !/ s air$| spin$/.test(n)); if (c.k === 'name') for (const n of l) { if (c.m.test(n)) add += FLIPM.test(n) ? flipsIn(n) : 1; } if (c.k === 'both' && l.some(n => FLIPM.test(n)) && l.some(n => !FLIPM.test(n))) add = 1; if (c.k === 'kinds') for (const n of l) { const s = n.replace(/^(Double |Triple |\d+× )/, ''); if (!DY.seen.includes(s)) { DY.seen.push(s); add++; } } if (c.k === 'pts') add = x.pts; if (c.k === 'one') { add = x.pts; top = true; } if (c.k === 'air' && x.air > .5) add = x.air; }
+  if (what === 'land') { const l = x.names.filter(n => !/ s air$| spin$/.test(n)); if (c.k === 'name') for (const n of l) { if (c.m.test(n)) add += FLIPM.test(n) ? flipsIn(n) : 1; } if (c.k === 'both' && l.some(n => FLIPM.test(n)) && l.some(n => !FLIPM.test(n))) add = 1; if (c.k === 'kinds') for (const n of l) { const s = n.replace(/^(Double |Triple |\d+× )/, ''); if (!DY.seen.includes(s)) { DY.seen.push(s); add++; } } if (c.k === 'pts') add = x.pts; if (c.k === 'one') { add = x.pts; top = true; } if (c.k === 'air' && x.air > .5) add = x.air; if (c.k === 'jump') { add = x.air; top = true; } }
   else if (what === 'wheel') { if (c.k === 'wheel' && x > 1) add = x; if (c.k === 'wheel1') { add = x; top = true; } }
   else if (what === c.k && (!c.id || c.id === x.id) && (x.ok ?? true)) add = what === 'km' ? x.km : 1;
   if (!add) return; const was = DY.p; DY.p = top ? Math.max(DY.p, add) : DY.p + add; if (DY.p >= c.n - 1e-6) return dayWin(c);
