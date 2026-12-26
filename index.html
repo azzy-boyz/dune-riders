@@ -283,7 +283,7 @@ dl.th,.touch dl.kb{display:none}.touch dl.th{display:grid}
   <p id="chNote" role="status"></p><div id="chQ"></div><div id="chAll"></div><div id="chWho"></div></div></section>
 <div id="hunt"></div><div id="snowed"></div><div id="cop"></div><section id="appDlg" class="dlg" hidden><div><h2>Get the app</h2><p id="appMsg" aria-live="polite"></p><ol id="appHow"></ol><div class="row"><button type="button" class="go" id="appGo" hidden>Install</button><a class="go" id="appCr" hidden>Open in Chrome</a><button type="button" id="appX">Close</button></div><div id="appWhat"><p><b>What you’re installing</b></p><p>It’s this same game page, saved on your device with its own icon. It’s free, works with no internet and updates by itself.</p><p>It doesn’t ask for your contacts, photos, messages or location. You can remove it like any other app.</p><p>Your phone may check it while it installs. Phones do that with new apps, so let it finish.</p></div></div></section>
 <div id="fade"></div>
-<script>const APP_VERSION="3.9.1";
+<script>const APP_VERSION="3.9.2";
 // Only in the installable version: the "Get the app" button and automatic updates
 (() => {
   const $ = id => document.getElementById(id), nav = navigator, mm = q => matchMedia(q).matches;
@@ -7057,18 +7057,21 @@ function setTier(t) {
 function setGfx(g) { S.gfx = g; store.set('gfx', g); tier = -1; pr = 9; setTier(g === 'smooth' ? 0 : g === 'high' ? 2 : clamp(store.get('tier', HIGH ? 2 : 0) | 0, 0, HIGH ? 2 : 1)); pr = prMax; pace.reset(); if (resize()) redraw(); }
 // Frame pacing. Drops resolution quickly when frames run long, climbs back carefully, and backs off if
 // lowering the resolution makes no difference (a phone in low-power mode is capped at 30 whatever we do).
-const pace = { n: 0, sum: 0, bad: 0, good: 0, hold: 0, prev: 0, lock: false, dt: 1 / 60,
-  easy: 0, trial: 0, down() { const t = tier - 1; if (this.trial > 0) store.set('tcap', t); this.trial = 0; setTier(t); store.set('tier', t); pr = Math.min(prMax, .95); this.prev = 0; resize(); this.hold = 1; },
-  reset() { this.easy = 0; this.n = this.sum = this.bad = this.good = 0; this.hold = 1; this.prev = 0; this.lock = false; },
+const pace = { n: 0, sum: 0, bad: 0, good: 0, hold: 0, dt: 1 / 60, easy: 0, trial: 0, t: 0, up: 0, downs: 0, wait: 10, next: 0, was: 0, kept: 0,
+  reset() { this.easy = this.n = this.sum = this.bad = this.good = this.kept = this.was = 0; this.hold = 1; this.wait = 10; this.next = 0; },
+  set(p, hold = .25) { pr = p; resize(); this.hold = hold; },
   smooth(raw) { this.dt += (raw - this.dt) * (Math.abs(raw - this.dt) < this.dt * .35 ? .12 : 1); return clamp(this.dt, .001, .05); },
+  // a level that was too much for the device is not tried again for five minutes, then ten, and so on, because every change makes the game stutter
+  down() { const t = tier - 1; if (this.trial > 0) store.set('tcap', t); this.trial = 0; this.up = this.t + 300 * 2 ** this.downs++; setTier(t); store.set('tier', t); this.set(Math.min(prMax, .95), 1); },
   tick(raw) {
-    if (raw > .25 || this.lock) return; if ((this.hold -= raw) > 0) return; this.n++; this.sum += raw; if (this.sum < .6) return; const ms = this.sum / this.n * 1000; this.n = this.sum = 0;
-    if (this.trial > 0) this.trial--;
-    if (ms > 19.5) { this.good = this.easy = 0; if (++this.bad < 2 && ms < 40) return; this.bad = 0; if (this.prev && ms > this.prev * .93 && pr <= prMax * .76) { if (S.gfx === 'auto' && tier > 0) return this.down(); this.lock = true; pr = Math.min(prMax, 1); resize(); return; } this.prev = ms;
-      const prMin = tier && S.gfx === 'auto' ? .75 : TOUCH ? .5 : .6; if (pr <= prMin * 1.08) { if (S.gfx === 'auto' && tier > 0) this.down(); return; } this.cap = pr * .95; pr = Math.max(prMin, pr * clamp(Math.sqrt(16.5 / ms), .68, .92)); resize(); this.hold = .25;
-    } else { this.bad = 0; // a phone starts light. If that is easy for a while, the finer picture gets one try
-      const top = HIGH ? 2 : 1; if (S.gfx === 'auto' && tier < top && S.mode === 'play' && ms < 17.6 && pr >= prMax * .98 && store.get('tcap', top) > tier && ++this.easy > 16) { this.easy = this.good = 0; this.trial = 30; setTier(tier + 1); store.set('tier', tier); pr = prMax; resize(); this.hold = .5; return; }
-      if (ms < 17.6 && pr < prMax && ++this.good > (pr * 1.12 > (this.cap || 9) ? 60 : 8)) { this.good = 0; this.prev = 0; pr = Math.min(prMax, pr * 1.1); resize(); } }
+    if (raw > .25) return; this.t += raw; if ((this.hold -= raw) > 0) return; this.n++; this.sum += raw; if (this.sum < .6) return; const ms = this.sum / this.n * 1000, auto = S.gfx === 'auto', min = Math.min(prMax, tier && auto ? .75 : TOUCH ? .5 : .6); this.n = this.sum = 0; if (this.trial > 0) this.trial--;
+    if (this.was) { const ok = ms < this.was * 1.05; this.kept = ok ? ms : 0; this.was = 0; if (!ok) { this.wait = Math.min(600, this.wait * 3); this.next = this.t + this.wait; this.set(min); } return; }
+    if (ms > 19.5) { this.good = this.easy = 0; if (this.kept && ms < this.kept * 1.12) return; if (++this.bad < 2 && ms < 40) return; this.bad = 0; if (this.kept) { this.kept = 0; this.next = this.t + this.wait; }
+      if (pr > min * 1.03) { this.cap = pr * .95; this.next = this.t + this.wait; return this.set(Math.max(min, pr * clamp(Math.sqrt(16.5 / ms), .68, .92))); } if (auto && tier > 0) return this.down();
+      if (this.t > this.next) { this.was = ms; this.set(Math.min(prMax, min * 1.6)); } // as light as it gets and still slow. If a sharper picture is no slower, the device itself holds the speed down, as in low-power mode
+    } else { this.bad = 0; this.kept = 0; // a phone starts light. If that is easy for a while, the finer picture gets one try
+      const top = HIGH ? 2 : 1; if (auto && tier < top && this.t > this.up && S.mode === 'play' && ms < 17.6 && pr >= prMax * .98 && store.get('tcap', top) > tier && ++this.easy > 16) { this.easy = this.good = 0; this.trial = 30; setTier(tier + 1); store.set('tier', tier); return this.set(prMax, .5); }
+      if (ms < 17.6 && pr < prMax && ++this.good > (pr * 1.12 > (this.cap || 9) ? 60 : 8)) { this.good = 0; this.set(Math.min(prMax, pr * 1.1), 0); } }
   } };
 // The canvas keeps one size and only the picture drawn behind the scenes changes sharpness. Resizing the canvas itself wipes it, which showed as a black flash
 let cvW = 0, cvH = 0;
@@ -7076,7 +7079,7 @@ function resize() { const z = REP.sz, q = z ? 1 : pr; W = z ? z[0] : innerWidth 
 function redraw() { if (S.t > 0 && !S.hold) post.render(scene, camera); }
 function warmUp() { // draw every object once behind the loading screen, so nothing has to be prepared mid-ride
   const off = [], cull = [], inst = []; scene.traverse(o => { if (!o.visible) { off.push(o); o.visible = true; } if (o.frustumCulled) { cull.push(o); o.frustumCulled = false; } if (o.isInstancedMesh && !o.count) { inst.push(o); o.count = 1; } });
-  camera.updateMatrixWorld(); if (TOUCH && S.gfx === 'auto') { const m = terrain.material; terrain.material = tier ? terrain.userData.low() : terrain.userData.full; post.render(scene, camera); terrain.material = m; } post.render(scene, camera); for (const o of off) o.visible = false; for (const o of cull) o.frustumCulled = true; for (const o of inst) o.count = 0;
+  camera.updateMatrixWorld(); if (S.gfx === 'auto') { const m = terrain.material; terrain.material = tier ? terrain.userData.low() : terrain.userData.full; post.render(scene, camera); terrain.material = m; } post.render(scene, camera); for (const o of off) o.visible = false; for (const o of cull) o.frustumCulled = true; for (const o of inst) o.count = 0;
 }
 addEventListener('resize', () => { if (tier >= 0) { lim(); pr = Math.min(pr, prMax); } if (resize()) redraw(); });
 function frame(dt, draw = true) {
@@ -7089,9 +7092,12 @@ function seeWater() {
   MIR.u.uMirOn.value = 0; if (!HIGH || tier < 1) return; const c = camera.position; let y; if (TRK.on) { if (TRK.on.sea === undefined) return; y = TRK.on.sea; } else { const x = near(LAKE.x, c.x) - c.x, z = near(LAKE.z, c.z) - c.z, d = Math.hypot(x, z), e = camera.matrixWorld.elements; if (d > LAKE.a * 1.2 + 420 || d > LAKE.a * 1.4 && -(x * e[8] + z * e[10]) < d * .3) return; y = LAKE.y; }
   if (c.y < y + .15) return; mirror(renderer, scene, camera, y, post.main.width, post.main.height, tier === 2 ? .5 : .34);
 }
-let last = 0, live = false;
-function loop(t) { if (!live) return; requestAnimationFrame(loop); const raw = (t - last) / 1000; last = t; if (document.hidden || S.hold) return; turn(raw); }
-function turn(raw, f, draw = true) { padStep(raw); if (!S.paused && !REP.on) pace.tick(raw); f?.(); frame(pace.smooth(clamp(raw, .001, .05)), draw); }
+let last = 0, live = false, prevT = 0, beat = 1 / 60; const beats = [];
+// how often the screen refreshes, from the quickest it has been. A 120 or 144 Hz screen gets every second picture, which is half the work and half the heat
+function refresh(d) { if (d > .003 && d < .05) beats.push(d); if (beats.length < 40) return; beats.sort((a, b) => a - b); beat = clamp(Math.min(beat, beats[20]), 1 / 250, 1 / 60); beats.length = 0; }
+const still = () => (S.mode === 'menu' || S.paused) && !REP.on; // nothing is moving much, so half the pictures will do and the device can cool down
+function loop(t) { if (!live) return; requestAnimationFrame(loop); refresh((t - prevT) / 1000); prevT = t; const raw = (t - last) / 1000, every = Math.max(1, Math.floor(1 / beat / 58)) * (still() ? 2 : 1); if (raw < beat * (every - .4)) return; last = t; if (document.hidden || S.hold) return; turn(raw); }
+function turn(raw, f, draw = true) { padStep(raw); if (!S.paused && !REP.on) pace.tick(still() ? raw / 2 : raw); f?.(); frame(pace.smooth(clamp(raw, .001, .05)), draw); }
 // the rock tunnel on Copper Canyon
 function trackTunnel(v, vr) { const T = TRK.on, t = T.tun, r = race.me; if (!t || !r || r.P === T.alt || r.s < t.a || r.s > t.b) return; S.inTun = S.t; const a = T.A[r.i], lat = (v.pos.x - T.X[r.i]) * Math.cos(a) - (v.pos.z - T.Z[r.i]) * Math.sin(a), s = Math.sign(lat), o = Math.abs(lat) - (t.W - vr - .4); if (o > 0) bounce(v, -Math.cos(a) * s, Math.sin(a) * s, Math.min(o, .4), 99); const top = T.Y[r.i] + t.H - 2; if (v.pos.y > top) { v.pos.y = top; if (v.vel.y > 0) v.vel.y = 0; } }
 function camTrack() { const T = TRK.on, t = T.tun, r = race.me; if (!t || !r || r.P === T.alt || r.s < t.a - 1 || r.s > t.b + 12) return; let b = 1e9, k = 0; for (let i = r.s - 16; i <= r.s; i++) { const j = (i + T.n) % T.n, d = (T.X[j] - camP.x) ** 2 + (T.Z[j] - camP.z) ** 2; if (d < b) { b = d; k = j; } } if (k < t.a - 1 || k > t.b + 1) return; const a = T.A[k], c = Math.cos(a), s = Math.sin(a), lat = (camP.x - T.X[k]) * c - (camP.z - T.Z[k]) * s, w = t.W - .9, d = clamp(lat, -w, w) - lat; camP.x += c * d; camP.z -= s * d; const y = T.Y[k] + t.H - 1.1 - 2.2 * (lat / t.W) ** 2; if (camP.y > y) camP.y = camH = y; }
@@ -8462,6 +8468,7 @@ function avClear() { AV.on = false; if (AV.view) AV.view.im.visible = AV.view.ch
 // ---------- What's new: a small card that shows once after an update ----------
 // Newest first. Every release needs its own entry: publish.sh stops if the first one is not the version in VERSION.
 const NEWS = [
+  { v: '3.9.2', l: [['Smoother on warm devices', 'The picture quality no longer gets stuck too high or jumps up and down while you ride, and the menus use less power.']] },
   { v: '3.9.1', l: [['Update news', 'This card pops up after every update. Open it again any time in Settings.']] },
   { v: '3.9', l: [['Avalanche escape', 'Race down a snowy mountain with a wall of snow chasing you. It\'s in the mini games.']] },
   { v: '3.8', l: [['Giant tag', 'Whoever is it in bike tag is now three times bigger.'], ['No more landing crashes', 'You can\'t crash from landing too hard.']] },
