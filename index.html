@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Dune riders</title>
-<script>window.APP_V="5.1"</script>
+<script>window.APP_V="5.2"</script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dune Riders"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#b98a63">
 <style>#topR{display:flex;gap:6px}#updApp:not([hidden])+#getApp{display:none}#topR #getApp{background:var(--bone);color:#24140a;font-weight:700;text-shadow:none}#topR #updApp{background:var(--red);color:#fff;font-weight:700}#appN{margin:8px 0 auto;align-self:flex-start;width:max-content;padding:5px 12px;border-radius:99px;background:rgba(25,12,4,.55);font-size:15px;font-weight:600}#appN[hidden]{display:none}#appN::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#ffc21f}@media(max-height:480px){#appN{margin-top:2px;font-size:13px;padding:3px 10px}}#appVer{font-size:12px;opacity:.75;align-self:center;white-space:nowrap}#appDlg{background:rgba(30,15,6,.9)}#appWhat{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.2);font-size:14px;opacity:.9}#appWhat p{margin:4px 0}#appCr{display:inline-flex;align-items:center;text-decoration:none}#appCr[hidden]{display:none}#appHow:empty{display:none}#appHow{text-align:left;margin:14px auto 0;width:max-content;max-width:100%;padding-left:24px;line-height:1.7}</style>
@@ -302,7 +302,7 @@ dl.th,.touch dl.kb{display:none}.touch dl.th{display:grid}
   <p id="chNote" role="status"></p><div id="chQ"></div><div id="chAll"></div><div id="chWho"></div></div></section>
 <div id="hunt"></div><div id="snowed"></div><div id="cop"></div><section id="appDlg" class="dlg" hidden><div><h2>Get the app</h2><p id="appMsg" aria-live="polite"></p><ol id="appHow"></ol><div class="row"><button type="button" class="go" id="appGo" hidden>Install</button><a class="go" id="appCr" hidden>Open in Chrome</a><button type="button" id="appX">Close</button></div><div id="appWhat"><p><b>What you’re installing</b></p><p>It’s this same game page, saved on your device with its own icon. It’s free, works with no internet and updates by itself.</p><p>It doesn’t ask for your contacts, photos, messages or location. You can remove it like any other app.</p><p>Your phone may check it while it installs. Phones do that with new apps, so let it finish.</p></div></div></section>
 <div id="fade"></div>
-<script>const APP_VERSION="5.1";
+<script>const APP_VERSION="5.2";
 // Only in the installable version: the "Get the app" button and automatic updates
 (() => {
   const $ = id => document.getElementById(id), nav = navigator, mm = q => matchMedia(q).matches;
@@ -6216,7 +6216,7 @@ const SPECS = [
   { id: 'scarab', type: 'one', name: 'Golden scarab', blurb: 'The only one there is. It hovers, crosses water, and opens its wings to glide.', kind: 'quad', make: makeScarab, stats: [.96, .92, .8, 1], hover: true, paid: true,
     m: 210, power: 54000, maxF: 2900, drag: .68, turn: 2.2, mu: .90, I: [72, 80, 50], com: [0, .54, 0], sag: .085, travel: .30, k: 9500, c: 560, flip: 11.5, cam: [4.5, 1.75], gears: 1, gearV: 36, wheels: [[.55, .30, .66], [.55, .30, -.70]], wid: [.2, .2], md: 4.5, body: [[.36, 1.05, .3], [-.36, 1.05, .3], [.6, .55, .7], [-.6, .55, .7], [.5, .55, -.9], [-.5, .55, -.9]], voice: { base: 46, cyl: 1, tone: .7, elec: true } },
   { id: 'admin', type: 'one', name: 'Admin bike', blurb: 'Yours alone. Press Tune to set how fast, how sharp and how high.', kind: 'bike', make: makeAdmin, stats: [1, 1, 1, 1], admin: true, // the rest of its numbers come from the sliders in 05b-admin.js
-    m: 205, power: 200000, maxF: 5600, drag: .50, turn: 2.9, mu: 1.76, I: [72, 52, 30], com: [0, .58, -.02], sag: .09, travel: .31, k: 13500, c: 1250, flip: 14, cam: [4.3, 1.65], tip: .82, gears: 6, gearV: 15, wid: [.12, .19], awd: true, voice: { base: 34, cyl: 4, tone: 1.15 } },
+    m: 205, power: 200000, maxF: 5600, drag: .50, turn: 2.9, mu: 1.76, I: [72, 52, 30], com: [0, .58, -.02], sag: .09, travel: .31, k: 13500, c: 1250, flip: 14, cam: [4.3, 1.65], tip: .82, gears: 6, gearV: 15, wid: [.12, .19], awd: true, voice: { base: 31, cyl: 4, tone: .74, bark: .6, plasma: true } },
 ];
 // the menu shows one page for each of these
 const TYPES = [{ k: 'bike', n: 'Bikes', d: 'Light and quick, best for tricks' }, { k: 'quad', n: 'Quads', d: 'Fat tyres and plenty of grip' }, { k: 'buggy', n: 'Buggies', d: 'Strapped in behind a wheel' }, { k: 'truck', n: 'Trucks', d: 'Big, heavy and loud' }, { k: 'one', n: 'One of a kind', d: 'There is only one of these' }];
@@ -6876,7 +6876,7 @@ Snd.build = () => {
 // An engine is recorded at five speeds, on and off the gas. The exhaust pipe and the crankcase keep their own notes whatever the revs, which is what makes it sound like a machine and not a tape played faster
 const BANDS = [0, .22, .46, .72, 1], fireHz = (v, r) => v.base * (.52 + r * 2.25);
 Snd.bank = v => {
-  const key = [v.base, v.cyl, v.tone, v.elec].join(); if (Snd.lib.has(key)) return Snd.lib.get(key); const c = Snd.ctx, sr = c.sampleRate, B = BANDS.map(b => { const f = fireHz(v, b), n = Math.max(12, Math.round(f * (v.elec ? .62 : .95))), len = Math.round(sr * n / f); return { f: n * sr / len, on: 0, off: 0, n, len, b }; });
+  const key = [v.base, v.cyl, v.tone, v.elec, v.bark].join(); if (Snd.lib.has(key)) return Snd.lib.get(key); const c = Snd.ctx, sr = c.sampleRate, B = BANDS.map(b => { const f = fireHz(v, b), n = Math.max(12, Math.round(f * (v.elec ? .62 : .95))), len = Math.round(sr * n / f); return { f: n * sr / len, on: 0, off: 0, n, len, b }; });
   for (const q of B) for (const [name, hard] of [['off', 0], ['on', 1]]) {
     const { len, n } = q, r = rng(11 + n), x = new Float32Array(len), per = len / n, buf = c.createBuffer(1, len, sr), d = buf.getChannelData(0);
     if (v.elec) for (let i = 0; i < len; i++) { const a = i / len * 6.28318 * n; d[i] = Math.sin(a * 6 + .3 * Math.sin(a)) * .42 + Math.sin(a * 12 + .4) * .2 + Math.sin(a * 19 + Math.sin(a * 2) * .6) * (.07 + hard * .2) + Math.sin(a * 31) * .07 * hard + (r() - .5) * (.08 + .08 * hard); }
@@ -6906,8 +6906,23 @@ Snd.first = (v, near) => {
   const lp = c.createBiquadFilter(), g = c.createGain(), cmp = c.createDynamicsCompressor(), pan = c.createStereoPanner?.(), L_ = B.map(b => { const s = c.createBufferSource(), a = c.createGain(); s.buffer = b; s.loop = true; a.gain.value = 0; s.connect(a).connect(lp); s.start(); return { s, a }; }); lp.type = 'lowpass'; lp.frequency.value = 900; lp.Q.value = .7; g.gain.value = 0; lp.connect(g); if (near) g.connect(cmp).connect(Snd.out); else if (pan) g.connect(pan).connect(Snd.out); else g.connect(Snd.out);
   return { L: L_, lp, g, pan, cut: g, v, set(rev, load, vol, t, k = .05, dop = 1) { const pr = (.78 + rev * 3.1) * (v.cyl > 1 ? .8 : 1) * dop; for (const e of L_) e.s.playbackRate.setTargetAtTime(pr, t, k); L_[0].a.gain.setTargetAtTime(.42 * (1 - load * .6), t, k); L_[1].a.gain.setTargetAtTime(.08 + load * .5, t, k); g.gain.setTargetAtTime(near ? .5 : vol * 1.3, t, k); if (near) lp.frequency.setTargetAtTime(500 + rev * 2200 + load * 2600, t, k); }, stop() { for (const e of L_) try { e.s.stop(); } catch {} g.disconnect(); lp.disconnect(); cmp.disconnect(); } };
 };
+// The admin bike: a big lumpy engine with a reactor under it. A sub-bass that follows the firing, two thick detuned strings that
+// open up with the gas, and a supercharger that screams on top
+Snd.plasma = (v, near) => {
+  const c = Snd.ctx, e = Snd.voice({ ...v, plasma: 0 }, near), mix = c.createGain(), f = c.createBiquadFilter(), top = c.createBiquadFilter(), sh = c.createWaveShaper(), cv = new Float32Array(257), O = []; for (let i = 0; i < 257; i++) cv[i] = Math.tanh((i / 128 - 1) * 2.4) * .8; sh.curve = cv; f.type = 'lowpass'; f.Q.value = 3.2; f.frequency.value = 200; top.type = 'bandpass'; top.Q.value = 1.1; top.frequency.value = 2200; mix.gain.value = .62;
+  const osc = (type, mul, det, to) => { const o = c.createOscillator(), g = c.createGain(); o.type = type; o.detune.value = det; g.gain.value = 0; o.connect(g).connect(to); o.start(); const q = { o, g, mul }; O.push(q); return q; };
+  const sub = osc('sine', 1, 0, mix), s1 = osc('sawtooth', 1, -9, f), s2 = osc('sawtooth', 1, 10, f), s3 = osc('sawtooth', 2, 4, f), w1 = osc('sawtooth', 11.5, 0, top), w2 = osc('triangle', 17.25, 6, top), lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 7; lg.gain.value = 0; lfo.connect(lg).connect(f.frequency); lfo.start();
+  f.connect(sh).connect(mix); top.connect(mix); mix.connect(e.cut); const set = e.set, stop = e.stop; let sp = 0;
+  e.plasma = true; e.set = (rev, load, vol, t, k = .045, dop = 1) => {
+    set(rev, load, vol * .82, t, k, dop); rev = clamp(rev, 0, 1.08); const fz = fireHz(v, rev) * dop, b = fz * 2, q = Math.max(k, .02); sp += (rev * (.35 + .65 * load) - sp) * .06; // the supercharger spins up a little behind the gas
+    for (const o of O) { const m = o === w1 || o === w2 ? o.mul * v.base * (.7 + sp * 2.6) * dop : (o === sub ? b : b * o.mul); o.o.frequency.setTargetAtTime(m, t, q); }
+    sub.g.gain.setTargetAtTime(.22 + .10 * load, t, .05); for (const o of [s1, s2]) o.g.gain.setTargetAtTime(.10 + .14 * load, t, .05); s3.g.gain.setTargetAtTime(.04 + .20 * load * (.4 + rev), t, .05); w1.g.gain.setTargetAtTime(.015 + .75 * sp * sp, t, .06); w2.g.gain.setTargetAtTime(.01 + .60 * sp * sp, t, .06);
+    f.frequency.setTargetAtTime(240 + rev * 900 + load * load * 2600 * (.4 + rev), t, .05); top.frequency.setTargetAtTime(700 + sp * 3000, t, .06); lfo.frequency.setTargetAtTime(6 + rev * 22, t, .1); lg.gain.setTargetAtTime(50 + 240 * load, t, .1);
+  };
+  e.stop = () => { for (const o of O) try { o.o.stop(); } catch {} try { lfo.stop(); } catch {} mix.disconnect(); stop(); }; return e;
+};
 Snd.voice = (v, near) => {
-  if (v.first) return Snd.first(v, near);
+  if (v.first) return Snd.first(v, near); if (v.plasma) return Snd.plasma(v, near);
   const c = Snd.ctx, B = Snd.bank(v), lp = c.createBiquadFilter(), g = c.createGain(), pan = c.createStereoPanner?.(), L_ = [], cut = c.createGain(); lp.type = 'lowpass'; lp.frequency.value = 900; lp.Q.value = .5; g.gain.value = 0;
   for (const q of B) for (const on of near ? [0, 1] : [1]) { const s = c.createBufferSource(), a = c.createGain(); s.buffer = on ? q.on : q.off; s.loop = true; a.gain.value = 0; s.connect(a).connect(lp); s.start(0, Math.random() * .3); L_.push({ s, a, q, on }); }
   lp.connect(cut).connect(g); if (pan) g.connect(pan).connect(Snd.out); else g.connect(Snd.out); g.connect(Snd.send);
@@ -6921,8 +6936,9 @@ Snd.update = (rev, load, speed, ground, slip, cyl, o = {}) => {
     const ice = !e.v.elec, top = ice && load > .8 && rev > (ground ? .985 : .93), lim = top ? (t * 13.5 % 1 < .42 ? .30 : 1) : 1; if (ice && load > .55 && (Snd.ld ?? 0) < .25) Snd.snap = t; const snap = ice ? Math.exp(-Math.max(0, t - (Snd.snap ?? -9)) * 7) : 0;
     if (ice) { if (ground && load > .5) rev += Math.min(.10, slip * .010); rev += (Math.random() - .5) * .012 * (1.4 - rev) + (rev < .2 ? .012 * Math.sin(t * 9.1) + .008 * Math.sin(t * 23) : 0); } // it is never quite steady, least of all ticking over
     e.set(rev, clamp(load, 0, 1), (ice ? .27 + load * .42 + rev * .13 + snap * .16 * load : .42 + load * .30 + rev * .08) * lim, t, top ? .008 : .03); smooth(e.lp.frequency, ice ? 1100 + rev * 2400 + load * 7800 + snap * 2500 : 700 + rev * 2600 + load * 5200, t, .035);
+    if (e.plasma) { if (Snd.ld > .6 && load < .15 && rev > .4) { Snd.burst(.34, 'bandpass', 3400, .42, 1.1, 700); Snd.burst(.16, 'highpass', 5200, .20, .6, 2600); Snd.thud(.32, 58, .22); } if (load > .6 && Snd.ld <= .3) { Snd.thud(.42, 46, .28); Snd.burst(.16, 'bandpass', 320, .30, 1.4, 1700); } } // lets the pressure go when the gas shuts, and kicks when it opens
     if (!e.v.elec) { if (Snd.ld > .6 && load < .15 && rev > .42) Snd.popT = t + .05, Snd.popN = 2 + (Math.random() * 4 | 0); if (load > .4) Snd.popN = 0; if (Snd.popN > 0 && t > Snd.popT) { Snd.popN--; Snd.popT = t + .05 + Math.random() * .13; const a = .18 + Math.random() * .26; Snd.burst(a, 'bandpass', 380 + Math.random() * 520, .07, .9, 220); Snd.burst(a * .6, 'highpass', 1800, .025, .5); if (a > .3) Snd.thud(a * .5, 74, .09); } }
-    if (o.gear && Snd.gr && o.gear !== Snd.gr && ground) { e.cut.gain.cancelScheduledValues(t); e.cut.gain.setTargetAtTime(e.v.elec ? .25 : .10, t, .006); e.cut.gain.setTargetAtTime(1, t + .07, .012); Snd.burst(.10, 'bandpass', 1500, .03, 3); if (!e.v.elec && o.gear > Snd.gr && load > .5) { Snd.burst(.30, 'bandpass', 520, .07, .8, 240); Snd.snap = t + .07; } } Snd.gr = o.gear; Snd.ld = load; }
+    if (o.gear && Snd.gr && o.gear !== Snd.gr && ground) { e.cut.gain.cancelScheduledValues(t); e.cut.gain.setTargetAtTime(e.v.elec ? .25 : .10, t, .006); e.cut.gain.setTargetAtTime(1, t + .07, .012); Snd.burst(.10, 'bandpass', 1500, .03, 3); if (e.plasma && o.gear > Snd.gr && load > .5) { Snd.thud(.5, 52, .2); Snd.burst(.22, 'bandpass', 3000, .16, 1.2, 800); } if (!e.v.elec && o.gear > Snd.gr && load > .5) { Snd.burst(.30, 'bandpass', 520, .07, .8, 240); Snd.snap = t + .07; } } Snd.gr = o.gear; Snd.ld = load; }
   const w = o.air ? 1.35 : 1, sv = SANDV[Snd.sandK] ?? 1; smooth(Snd.wind.g.gain, Math.min(.32, speed * speed * .00022 * w) + Math.min(1.6, sv) * (Snd.storm || 0) * (.17 + .05 * Math.sin(t * 1.3)), t, .12); smooth(Snd.wind.b.frequency, 260 + speed * 24 + Math.sin(t * 1.7) * 60, t, .1); smooth(Snd.wind.b.Q, .45 + Math.min(1, speed / 60), t, .2);
   smooth(Snd.sand.g.gain, ground ? sv * Math.min(.07, speed * .0012 + slip * .002) : 0, t, .04); smooth(Snd.sand.b.frequency, 700 + speed * 32, t, .08); smooth(Snd.grit.g.gain, ground ? sv * Math.min(.026, slip * .0022 + speed * .0002) : 0, t, .03); smooth(Snd.slide.g.gain, ground ? sv * clamp((o.side || 0) - 1.6, 0, 7) * .014 : 0, t, .05); smooth(Snd.jet.g.gain, o.boost ? .20 : 0, t, .07); smooth(Snd.jet.b.frequency, o.boost ? 1500 : 700, t, .15); smooth(Snd.wet.gain, o.tunnel ? .75 : .11, t, .15);
   const cr = o.crowd || 0; Snd.cheerV = Math.max(0, (Snd.cheerV || 0) - .006); smooth(Snd.crowdA.g.gain, cr * (.05 + .02 * Math.sin(t * .9) + .24 * Snd.cheerV), t, .15); smooth(Snd.crowdB.g.gain, cr * (.022 + .012 * Math.sin(t * 2.3 + 1) + .20 * Snd.cheerV), t, .12);
@@ -8653,6 +8669,7 @@ function avClear() { AV.on = false; if (AV.view) AV.view.im.visible = AV.view.ch
 // ---------- What's new: a small card that shows once after an update ----------
 // Newest first. Every release needs its own entry: publish.sh stops if the first one is not the version in VERSION.
 const NEWS = [
+  { v: '5.2', l: [['Sound', 'Better engine sound work under the hood.']] },
   { v: '5.1', l: [['Photo mode', 'Pause and press Photo mode, or O on a keyboard. Fly the camera anywhere, pick a look and keep the picture.']] },
   { v: '5.0', l: [['Two on a bike', 'Stop next to a friend online and climb on the back. Do tricks behind them and you both score. Alone, turn on Passenger in Settings.'], ['450 sound', 'It has its very first engine sound back.']] },
   { v: '4.9', l: [['More devices', 'The game now also runs in browsers that only have older 3D graphics. This is meant for the Xbox.']] },
