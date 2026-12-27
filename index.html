@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Dune riders</title>
-<script>window.APP_V="5.8"</script>
+<script>window.APP_V="5.9"</script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dune Riders"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#b98a63">
 <style>#appMsg2{margin:10px 0;opacity:.85}#appUa{margin:12px 0 0;font-size:13px;opacity:.7;overflow-wrap:anywhere}#topR{display:flex;gap:6px}#updApp:not([hidden])+#getApp{display:none}#topR #getApp{background:var(--bone);color:#24140a;font-weight:700;text-shadow:none}#topR #updApp{background:var(--red);color:#fff;font-weight:700}#appN{margin:8px 0 auto;align-self:flex-start;width:max-content;padding:5px 12px;border-radius:99px;background:rgba(25,12,4,.55);font-size:15px;font-weight:600}#appN[hidden]{display:none}#appN::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#ffc21f}@media(max-height:480px){#appN{margin-top:2px;font-size:13px;padding:3px 10px}}#appVer{font-size:12px;opacity:.75;align-self:center;white-space:nowrap}#appDlg{background:rgba(30,15,6,.9)}#appWhat{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.2);font-size:14px;opacity:.9}#appWhat p{margin:4px 0}#appCr{display:inline-flex;align-items:center;text-decoration:none}#appCr[hidden]{display:none}#appHow:empty{display:none}#appHow{text-align:left;margin:14px auto 0;width:max-content;max-width:100%;padding-left:24px;line-height:1.7}</style>
@@ -313,7 +313,7 @@ u.tg{display:inline-block;vertical-align:2px;margin-left:4px;padding:3px 7px 2px
   <p id="chNote" role="status"></p><div id="chQ"></div><div id="chAll"></div><div id="chWho"></div></div></section>
 <div id="hunt"></div><div id="snowed"></div><div id="cop"></div><section id="appDlg" class="dlg" hidden><div><h2>Get the app</h2><p id="appMsg" aria-live="polite"></p><ol id="appHow"></ol><p id="appMsg2" hidden></p><div class="row"><button type="button" class="go" id="appGo" hidden>Install</button><a class="go" id="appCr" hidden>Open in Chrome</a><button type="button" id="appX">Close</button></div><p id="appUa"></p><div id="appWhat"><p><b>What you’re installing</b></p><p>It’s this same game page, saved on your device with its own icon. It’s free, works with no internet and updates by itself.</p><p>It doesn’t ask for your contacts, photos, messages or location. You can remove it like any other app.</p><p>Your phone may check it while it installs. Phones do that with new apps, so let it finish.</p></div></div></section>
 <div id="fade"></div>
-<script>const APP_VERSION="5.8";
+<script>const APP_VERSION="5.9";
 // Only in the installable version: the "Get the app" button and automatic updates
 (() => {
   const $ = id => document.getElementById(id), nav = navigator, mm = q => matchMedia(q).matches;
@@ -8868,6 +8868,7 @@ function avClear() { AV.on = false; if (AV.view) AV.view.im.visible = AV.view.ch
 // ---------- What's new: a small card that shows once after an update ----------
 // Newest first. Every release needs its own entry: publish.sh stops if the first one is not the version in VERSION.
 const NEWS = [
+  { v: '5.9', l: [['Watch the sky', 'The creator can fly now. If a giant lands next to you, that’s them too.']] },
   { v: '5.8', l: [['The creator’s new machine', 'All new, built from brass, steam and lightning, with a rider to match. Look for the top hat and the glowing goggles.']] },
   { v: '5.7', l: [['Tune the Test mule', 'Game testers can now set their bike’s speed, turning, jumps and more. Press Tune next to its name.'], ['The creator is here', 'See a rider with a sun behind their head? That’s the one who made this game.']] },
   { v: '5.6', l: [['Game testers', 'Got a tester code from the game’s creator? Type it in Settings, under Secret code, for a bike of your own and a tag next to your name.']] },
@@ -9660,7 +9661,7 @@ function phPad(p, dn, dt) {
 // but nothing here touches their game: slow motion, the sky and the rewind stay on this screen.
 const CR = { on: { fly: false, slow: false, giant: false, ghost: false, water: false }, open: false, sel: 'fly', k: 1, big: 1, yaw: 0, s: 0, bk: 0, booms: 0, slam: 0, rw: 0, hist: [], hn: 0, sky: 0, sky0: null, near: 0, rings: [], mate: new Map() };
 const CRL = [['fly', 'Fly'], ['slow', 'Slow motion'], ['giant', 'Giant'], ['shock', 'Shockwave'], ['rewind', 'Rewind'], ['ghost', 'Ghost'], ['water', 'Water rider'], ['sky', 'Change the sky']];
-const POWERS_IN = window.__pow === true;
+const POWERS_IN = true;
 const crOk = () => POWERS_IN && CRE.ok && !!veh?.s.creator && S.mode === 'play' && S.run === 'free' && !TRK.on && !baking, crBits = () => (CR.on.fly ? 1 : 0) | (CR.on.giant ? 2 : 0), crWater = v => CR.on.water && v === veh;
 const crBusy = () => WS.on || PL.on || !!S.rail || S.over || S.paused;
 function crDo(id) {
@@ -9691,7 +9692,7 @@ function crFlat(v) { // every cactus and bush close by is blown over
   let k = 0; for (const c of [...scatter.cacti]) if (Math.hypot(wrapD(c[0] - v.pos.x), wrapD(c[1] - v.pos.z)) < 26) { scatter.crush(c); k++; } for (const s of SOLIDS.filter(s => s.soft && Math.hypot(wrapD(s.x - v.pos.x), wrapD(s.z - v.pos.z)) < 26 + s.r)) { s.soft(); SOLIDS.splice(SOLIDS.indexOf(s), 1); nearS = nearS.filter(q => q !== s); k++; } if (k) { bump(k + ' flattened'); $('pts').textContent = ''; } }
 const crRingG = new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2);
 function crBlast(p, k) { // the ring of light and the wall of sand. Also for a friend's blast
-  const d = Math.hypot(p.x - camP.x, p.z - camP.z); if (d > 400) return; let r = CR.rings.find(r => !r.visible); if (!r) { if (CR.rings.length > 3) return; r = adGlow(crRingG, 'vec2 p=(vUv-.5)*2.;float d=length(p),e=smoothstep(.70,.97,d)*smoothstep(1.,.97,d)+smoothstep(.02,.0,abs(d-.62))*.5;gl_FragColor=vec4(mix(uB,uA,d)*e*uK,1.);'); r.userData.ad.a.value.setHex(0xffc04a); r.userData.ad.b.value.setHex(0x5a7bff); r.frustumCulled = false; r.material.depthTest = true; scene.add(r); CR.rings.push(r); }
+  const d = Math.hypot(p.x - camP.x, p.z - camP.z); if (d > 400) return; let r = CR.rings.find(r => !r.visible); if (!r) { if (CR.rings.length > 3) return; r = adGlow(crRingG, 'vec2 p=(vUv-.5)*2.;float d=length(p),e=smoothstep(.70,.97,d)*smoothstep(1.,.97,d)+smoothstep(.02,.0,abs(d-.62))*.5;gl_FragColor=vec4(mix(uB,uA,d)*e*uK,1.);'); r.userData.ad.a.value.setHex(0xffc04a); r.userData.ad.b.value.setHex(0x18c8ff); r.frustumCulled = false; r.material.depthTest = true; scene.add(r); CR.rings.push(r); }
   const n = v3(), y = ground(p.x, p.z, n); r.visible = true; r.userData.t = 0; r.userData.r = 34 * k; r.position.set(p.x, y + .5, p.z); r.quaternion.setFromUnitVectors(UP, n); const N_ = Math.round((LITE ? 40 : 110) * k), a = v3(), q = v3(); for (let i = 0; i < N_; i++) { const w = Math.random() * 6.2832, s = (8 + Math.random() * 20) * k, c = Math.cos(w), z = Math.sin(w); q.set(p.x + c * 1.5, y + .2, p.z + z * 1.5); a.set(c * s, 2 + Math.random() * 9 * k, z * s); dust.emit(q, a, i % 3 === 0, 1 + Math.random() * 1.2, i % 3 ? .5 + Math.random() * .6 : .05, .55); }
   if (d < 90) { S.shake = Math.max(S.shake, k * (1 - d / 90)); Snd.thump(k * (1 - d / 120), 34); if (k > .6) { Snd.crash?.(); rumble(1, 500); } } }
 // ---- rewind: the last seconds are kept, and played backwards
