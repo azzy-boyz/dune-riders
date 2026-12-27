@@ -4221,7 +4221,7 @@ void main() {
 ;window.THREE_LOCAL=THREE_LOCAL;</script>
 <script type="module">
 const fail = m => { const e = document.getElementById('ltxt'); if (e) e.textContent = m; };
-const THREE = window.THREE_LOCAL;
+let THREE = window.THREE_LOCAL;
 if (!THREE) { fail('The 3D engine could not load. Check your connection and reload.'); throw new Error('three.js did not load'); }
 // One graphics context for the whole game, made here on the real canvas. A test context on the side costs memory that a console may not have to spare
 const onXbox = /Xbox/i.test(navigator.userAgent) || 'gamepadInputEmulation' in navigator || /[?&]xbox/.test(location.search); let GLX = null, GL1 = false, glWhy = '', glCare = false;
