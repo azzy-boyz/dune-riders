@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Dune riders</title>
-<script>window.APP_V="7.0"</script>
+<script>window.APP_V="7.1"</script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dune Riders"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#b98a63">
 <style>#appMsg2{margin:10px 0;opacity:.85}#appUa{margin:12px 0 0;font-size:13px;opacity:.7;overflow-wrap:anywhere}#topR{display:flex;gap:6px}#updApp:not([hidden])+#getApp{display:none}#topR #getApp{background:var(--bone);color:#24140a;font-weight:700;text-shadow:none}#topR #updApp{background:var(--red);color:#fff;font-weight:700}#appN{margin:8px 0 auto;align-self:flex-start;width:max-content;padding:5px 12px;border-radius:99px;background:rgba(25,12,4,.55);font-size:15px;font-weight:600}#appN[hidden]{display:none}#appN::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#ffc21f}@media(max-height:480px){#appN{margin-top:2px;font-size:13px;padding:3px 10px}}#appVer{font-size:12px;opacity:.75;align-self:center;white-space:nowrap}#appDlg{background:rgba(30,15,6,.9)}#appWhat{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.2);font-size:14px;opacity:.9}#appWhat p{margin:4px 0}#appCr{display:inline-flex;align-items:center;text-decoration:none}#appCr[hidden]{display:none}#appHow:empty{display:none}#appHow{text-align:left;margin:14px auto 0;width:max-content;max-width:100%;padding-left:24px;line-height:1.7}</style>
@@ -325,7 +325,7 @@ u.tg{display:inline-block;vertical-align:2px;margin-left:4px;padding:3px 7px 2px
   <p id="chNote" role="status"></p><div id="chQ"></div><div id="chAll"></div><div id="chWho"></div></div></section>
 <div id="hunt"></div><div id="snowed"></div><div id="cop"></div><section id="appDlg" class="dlg" hidden><div><h2>Get the app</h2><p id="appMsg" aria-live="polite"></p><ol id="appHow"></ol><p id="appMsg2" hidden></p><div class="row"><button type="button" class="go" id="appGo" hidden>Install</button><a class="go" id="appCr" hidden>Open in Chrome</a><button type="button" id="appX">Close</button></div><p id="appUa"></p><div id="appWhat"><p><b>What you’re installing</b></p><p>It’s this same game page, saved on your device with its own icon. It’s free, works with no internet and updates by itself.</p><p>It doesn’t ask for your contacts, photos, messages or location. You can remove it like any other app.</p><p>Your phone may check it while it installs. Phones do that with new apps, so let it finish.</p></div></div></section>
 <div id="fade"></div>
-<script>const APP_VERSION="7.0";
+<script>const APP_VERSION="7.1";
 // Only in the installable version: the "Get the app" button and automatic updates
 (() => {
   const $ = id => document.getElementById(id), nav = navigator, mm = q => matchMedia(q).matches;
@@ -6765,8 +6765,8 @@ const SEPW = null;
 const adHex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''), adBytes = h => new Uint8Array((h.match(/../g) || []).map(x => parseInt(x, 16)));
 // what a typed code, or the token kept from last time, is good for
 const adFits = async h => { if (!/^[0-9a-f]{64}$/.test(h)) return ''; const f = adHex(await crypto.subtle.digest('SHA-256', adBytes(h))); return f === ADK.hash ? 'admin' : f === ADK.test ? 'tester' : f === ADK.maker ? 'creator' : f === ADK.second ? 'second' : ''; };
-async function adTry(text) { const c = text.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.length !== 20) return false; const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(c), 'PBKDF2', false, ['deriveBits']), h = adHex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: adBytes(ADK.salt), iterations: 600000 }, k, 256)); const k2 = await adFits(h); if (!k2) return false; if (k2 === 'creator') { store.set('cre', h); CRE.ok = ADM.ok = true; } else if (k2 === 'admin') { store.set('adm', h); ADM.ok = true; } else if (k2 === 'second') { store.set('sec', h); SEC.ok = true; } else { store.set('tst', h); TST.ok = true; } return k2; }
-try { CRE.ok = await adFits(String(store.get('cre', ''))) === 'creator'; ADM.ok = CRE.ok || await adFits(String(store.get('adm', ''))) === 'admin'; SEC.ok = await adFits(String(store.get('sec', ''))) === 'second'; TST.ok = await adFits(String(store.get('tst', ''))) === 'tester'; } catch {}
+async function adTry(text) { const c = text.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.length !== 20) return false; const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(c), 'PBKDF2', false, ['deriveBits']), h = adHex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: adBytes(ADK.salt), iterations: 600000 }, k, 256)); const k2 = await adFits(h); if (!k2) return false; if (k2 === 'creator') { store.set('cre', h); CRE.ok = ADM.ok = SEC.ok = true; } else if (k2 === 'admin') { store.set('adm', h); ADM.ok = true; } else if (k2 === 'second') { store.set('sec', h); SEC.ok = true; } else { store.set('tst', h); TST.ok = true; } return k2; }
+try { CRE.ok = await adFits(String(store.get('cre', ''))) === 'creator'; ADM.ok = CRE.ok || await adFits(String(store.get('adm', ''))) === 'admin'; SEC.ok = CRE.ok || await adFits(String(store.get('sec', ''))) === 'second'; TST.ok = await adFits(String(store.get('tst', ''))) === 'tester'; } catch {}
 // the sliders, 1 to 10. Each one turns into numbers for the physics
 const ADT = [['top', 'Top speed', 6], ['acc', 'Acceleration', 7], ['turn', 'Turning', 6], ['grip', 'Grip', 7], ['jump', 'Jump', 4], ['flip', 'Flips and spins', 6], ['air', 'Floating', 4], ['boost', 'Boost', 6]], ADS = SPECS.find(s => s.admin);
 const adTop = n => 110 + (n - 1) * 35; // km/h
@@ -9346,6 +9346,7 @@ function avClear() { AV.on = false; if (AV.view) AV.view.im.visible = AV.view.ch
 // ---------- What's new: a small card that shows once after an update ----------
 // Newest first. Every release needs its own entry: publish.sh stops if the first one is not the version in VERSION.
 const NEWS = [
+  { v: '7.1', l: [['A small fix', 'The creator can ride the Second in Command’s bike too.']] },
   { v: '7.0', l: [['Dream cars', 'Three new cars to save up for: the Flame rod, the Mirage GT and the Nightjet, which has a jet engine in the back.'], ['New riders', 'Play as an Alien, a Yeti or Magma from the volcano.'], ['Vehicles in the shop', 'Some vehicles now cost coins. If you played before today, you keep every one you already had. Coins are only earned by playing, never for real money.']] },
   { v: '6.9', l: [['Second in Command', 'The creator has picked a right hand. Look out for the red tag, the white armour and the bike with no hubs in its wheels.']] },
   { v: '6.8', l: [['Friends stay put', 'Some players lost their friends list. That is fixed, and the game now keeps a second copy of your friends, coins, gear and records.'], ['Lost a friend?', 'When an old friend plays this version, they can show up as a friend request again. Press Accept.']] },
