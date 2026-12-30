@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Dune riders</title>
-<script>window.APP_V="8.0"</script>
+<script>window.APP_V="8.1"</script>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dune Riders"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#b98a63">
 <style>#appMsg2{margin:10px 0;opacity:.85}#appUa{margin:12px 0 0;font-size:13px;opacity:.7;overflow-wrap:anywhere}#topR{display:flex;gap:6px}#updApp:not([hidden])+#getApp{display:none}#topR #getApp{background:var(--bone);color:#24140a;font-weight:700;text-shadow:none}#topR #updApp{background:var(--red);color:#fff;font-weight:700}#appN{margin:8px 0 auto;align-self:flex-start;width:max-content;padding:5px 12px;border-radius:99px;background:rgba(25,12,4,.55);font-size:15px;font-weight:600}#appN[hidden]{display:none}#appN::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#ffc21f}@media(max-height:480px){#appN{margin-top:2px;font-size:13px;padding:3px 10px}}#appVer{font-size:12px;opacity:.75;align-self:center;white-space:nowrap}#appDlg{background:rgba(30,15,6,.9)}#appWhat{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.2);font-size:14px;opacity:.9}#appWhat p{margin:4px 0}#appCr{display:inline-flex;align-items:center;text-decoration:none}#appCr[hidden]{display:none}#appHow:empty{display:none}#appHow{text-align:left;margin:14px auto 0;width:max-content;max-width:100%;padding-left:24px;line-height:1.7}</style>
@@ -309,6 +309,8 @@ input:not([type=range]):not([type=color]){border-radius:11px!important;backgroun
 #grL.pets button{flex-direction:column;align-items:stretch!important;padding:0 0 9px!important;gap:2px!important;overflow:hidden;text-align:center!important}#grL.pets .rp{border-radius:0;margin-bottom:4px}#grL.pets .rp.none{background:repeating-linear-gradient(-45deg,rgba(255,240,225,.10) 0 9px,transparent 9px 18px);border:0}
 @media(orientation:landscape){#road>div{display:grid;grid-template-columns:1fr auto;align-items:center}#rdH,#rdV{grid-column:1/-1;min-width:0}#rdT{min-height:0;margin:12px 0 0 24px}#road .row{padding:0 24px 0 16px;margin-top:12px;flex-wrap:nowrap}}@media(orientation:landscape) and (max-height:480px){#rdT{margin:6px 0 0 18px}#road .row{margin-top:6px;padding:0 18px 0 12px}#road>div{padding-top:9px!important;padding-bottom:9px!important}}
 @media(orientation:landscape) and (max-height:480px){#kit #grTab{gap:1px}#kit #grTab button{flex:1 1 auto;min-width:0;padding:0 3px;font-size:12px}}
+#rdS .gp{display:block;background:var(--gear) 0 0/800% auto no-repeat}#rdS .cpic{height:auto;transform:scale(1.18)}
+#rdS .boss .rp{transform:translateY(-9px)}
 </style></head>
 <body data-mode="load">
 <canvas id="c"></canvas>
@@ -444,7 +446,7 @@ input:not([type=range]):not([type=color]){border-radius:11px!important;backgroun
   <p id="chNote" role="status"></p><div id="chQ"></div><div id="chAll"></div><div id="chWho"></div></div></section>
 <div id="hunt"></div><div id="snowed"></div><div id="cop"></div><section id="appDlg" class="dlg" hidden><div><h2>Get the app</h2><p id="appMsg" aria-live="polite"></p><ol id="appHow"></ol><p id="appMsg2" hidden></p><div class="row"><button type="button" class="go" id="appGo" hidden>Install</button><a class="go" id="appCr" hidden>Open in Chrome</a><button type="button" id="appX">Close</button></div><p id="appUa"></p><div id="appWhat"><p><b>What you’re installing</b></p><p>It’s this same game page, saved on your device with its own icon. It’s free, works with no internet and updates by itself.</p><p>It doesn’t ask for your contacts, photos, messages or location. You can remove it like any other app.</p><p>Your phone may check it while it installs. Phones do that with new apps, so let it finish.</p></div></div></section>
 <div id="fade"></div>
-<script>const APP_VERSION="8.0";
+<script>const APP_VERSION="8.1";
 // Only in the installable version: the "Get the app" button and automatic updates
 (() => {
   const $ = id => document.getElementById(id), nav = navigator, mm = q => matchMedia(q).matches;
@@ -9727,7 +9729,7 @@ function avClear() { AV.on = false; if (AV.view) AV.view.im.visible = AV.view.ch
 // ---------- What's new: a small card that shows once after an update ----------
 // Newest first. Every release needs its own entry: publish.sh stops if the first one is not the version in VERSION.
 const NEWS = [
-  { v: '8.0', l: [['Your road', 'Tricks, races and games earn points that carry you along a road with 36 prizes, from Rookie to Legend. You never lose points'], ['Six bosses', 'Beat a boss, one against one, to open each new rank. They are really hard, but ease off a little every time you lose'], ['The podium', 'After a race the top three climb up, and the winner lifts the cup'], ['Pets', 'Win a fox, a gecko, a falcon, a camel, a baby sand worm and a baby dragon. They follow you everywhere'], ['Emotes', 'Stop and press Emotes, or B on a keyboard, to hop off and dance. Friends see it too']] },
+  { v: '8.1', l: [['Your road', 'Tricks, races and games earn points that carry you along a road with 36 prizes, from Rookie to Legend. You never lose points'], ['Six bosses', 'Beat a boss, one against one, to open each new rank. They are really hard, but ease off a little every time you lose'], ['The podium', 'After a race the top three climb up, and the winner lifts the cup'], ['Pets', 'Win a fox, a gecko, a falcon, a camel, a baby sand worm and a baby dragon. They follow you everywhere'], ['Emotes', 'Stop and press Emotes, or B on a keyboard, to hop off and dance. Friends see it too']] },
   { v: '7.8', l: [['A whole new look', 'New buttons, menus and riding controls, made to feel like a new racing game'], ['Tidier menus', 'The choice you picked now stands out, and All games takes much less scrolling on a sideways phone']] },
   { v: '7.7', l: [['Power rush', 'Once a day, everyone in the game gets the same random power for 30 minutes. You could fly, grow giant, slow down time or drive up cliffs. Nobody knows which one until it starts'], ['When is it?', 'The time is on the main screen, in your own time zone. While you ride you get a warning ten minutes before and one minute before. Press the time to add a daily reminder to your calendar']] },
   { v: '7.6', l: [['Pick where you ride together', 'In a room with friends you now choose the desert or the city. Before, a city car always took you to the city'], ['Everyone rides in the desert', 'The big shared world is the desert only. Dune City is for you and your friends']] },
